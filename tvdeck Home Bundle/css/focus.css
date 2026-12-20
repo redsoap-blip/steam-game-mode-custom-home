@@ -1,0 +1,370 @@
+/* ==========================================================================
+   tvdeck Focus Effect – eigenständige Fokus-Effekte
+   Nur Bewegung: Skalierung, Schatten, Karten-Parallax und Glanz.
+   Farben, Hintergründe, Radien und Layout bleiben bei Steam bzw. anderen Themes.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Buttons
+   -------------------------------------------------------------------------- */
+button.gamepaddialog_Button.DialogButton,
+button.gamepaddialog_Button.DialogButton:enabled,
+button.gamepaddialog_Button.DialogButton:enabled:active:hover {
+  transform: scale(1);
+  transition: transform var(--tvfx-dur) var(--tvfx-spring),
+    box-shadow var(--tvfx-dur) var(--tvfx-ease) !important;
+}
+
+button.gamepaddialog_Button.DialogButton.gpfocus,
+button.gamepaddialog_Button.DialogButton:enabled.gpfocus,
+button.gamepaddialog_Button.DialogButton:enabled:active:hover.gpfocus,
+button.gamepaddialog_Button.DialogButton.gpfocus.Primary,
+button.gamepaddialog_Button.DialogButton:enabled.gpfocus.Primary {
+  transform: scale(var(--tvfx-focus-scale));
+  box-shadow: var(--tvfx-focus-shadow) !important;
+}
+
+button.gamepaddialog_Button.DialogButton:active:not(.Disabled) {
+  transform: scale(calc(var(--tvfx-focus-scale) - 0.04));
+}
+
+button.gamepaddialog_Button.DialogButton.Disabled.gpfocus,
+button.gamepaddialog_Button.DialogButton[disabled].gpfocus {
+  transform: none;
+  box-shadow: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Listenzeilen (Einstellungen, QAM, Dialoge)
+   -------------------------------------------------------------------------- */
+.gamepaddialog_Field {
+  transition: transform var(--tvfx-dur) var(--tvfx-spring),
+    box-shadow var(--tvfx-dur) var(--tvfx-ease);
+}
+
+.gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocus,
+.gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocuswithin:has(.gamepaddialog_Toggle.gpfocus) {
+  transform: scale(var(--tvfx-row-scale));
+  box-shadow: var(--tvfx-focus-shadow);
+  animation: none !important;
+  z-index: 2;
+}
+
+/* --------------------------------------------------------------------------
+   Schalter
+   -------------------------------------------------------------------------- */
+.gamepaddialog_Toggle {
+  transition: transform var(--tvfx-dur) var(--tvfx-spring), box-shadow 0.2s ease !important;
+}
+
+.gamepaddialog_Toggle.gpfocus::after {
+  display: none !important;
+}
+
+.gamepaddialog_Toggle.gpfocus {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
+}
+
+.gamepaddialog_Field.gpfocus .gamepaddialog_Toggle,
+.gamepaddialog_Field.gpfocuswithin .gamepaddialog_Toggle.gpfocus {
+  box-shadow: none;
+}
+
+/* --------------------------------------------------------------------------
+   Slider
+   -------------------------------------------------------------------------- */
+.gamepadslider_SliderHandle {
+  transition: transform var(--tvfx-dur) var(--tvfx-spring);
+}
+
+.gamepadslider_SliderControlAndNotches:not(.gamepadslider_Disabled).gpfocus .gamepadslider_SliderHandle,
+.gamepaddialog_Field.gpfocuswithin .gamepadslider_SliderControlAndNotches.gpfocus .gamepadslider_SliderHandle {
+  animation: none;
+  transform: scale(1.18);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), 0 0 0 4px rgba(255, 255, 255, 0.22) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Texteingabe
+   -------------------------------------------------------------------------- */
+.gamepaddialog_BasicTextInput.gpfocus,
+.gamepaddialog_BasicTextInput.gpfocus:hover {
+  box-shadow: var(--tvfx-focus-shadow);
+}
+
+/* --------------------------------------------------------------------------
+   Kontextmenüs
+   -------------------------------------------------------------------------- */
+.gamepadcontextmenu_contextMenuItem,
+.gamepadcontextmenu_contextMenuItem:is(.Stream, .Connect, .PlayMusic, .Resume, .BorrowApp,
+  .Download, .Update, .PreLoad, .Install, .Stop) {
+  transition: transform var(--tvfx-dur) var(--tvfx-spring) !important;
+}
+
+.gamepadcontextmenu_contextMenuItem.gamepadcontextmenu_Focused,
+.gamepadcontextmenu_contextMenuItem.gamepadcontextmenu_active {
+  transform: scale(1.03);
+  box-shadow: var(--tvfx-focus-shadow);
+  z-index: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Tab-Leisten
+   -------------------------------------------------------------------------- */
+.gamepadtabbedpage_Tab {
+  transition: transform var(--tvfx-dur) var(--tvfx-spring),
+    box-shadow var(--tvfx-dur) var(--tvfx-ease) !important;
+}
+
+.gamepadtabbedpage_Tab.gpfocus {
+  transform: scale(var(--tvfx-focus-scale));
+  box-shadow: var(--tvfx-focus-shadow) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Kopfzeile
+   -------------------------------------------------------------------------- */
+.header_HeaderItem {
+  transition: transform var(--tvfx-dur) var(--tvfx-spring),
+    box-shadow var(--tvfx-dur) var(--tvfx-ease) !important;
+}
+
+.header_HeaderItem.gpfocus,
+.header_HeaderItem.gpfocuswithin {
+  transform: scale(var(--tvfx-focus-scale));
+  box-shadow: var(--tvfx-focus-shadow);
+}
+
+/* --------------------------------------------------------------------------
+   Einstellungen: linke Kategorien
+   -------------------------------------------------------------------------- */
+.gamepadpagedsettings_PagedSettingsDialog_PageListItem {
+  transform-origin: 50% 50%;
+  animation: none;
+  transition: transform var(--tvfx-dur) var(--tvfx-spring),
+    box-shadow var(--tvfx-dur) var(--tvfx-ease);
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageListItem ._4hESt2MY_ScaledChildren {
+  transform: none !important;
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageListItem:focus,
+.gamepadpagedsettings_PagedSettingsDialog_PageListItem.gpfocus {
+  transform: scale(var(--tvfx-focus-scale));
+  box-shadow: var(--tvfx-focus-shadow);
+}
+
+/* --------------------------------------------------------------------------
+   Spieleseite: Aktionen und runde Buttons
+   -------------------------------------------------------------------------- */
+.BasicUI .basicappdetailssectionstyler_AppActionButton {
+  transition: transform var(--tvfx-dur) var(--tvfx-spring),
+    box-shadow var(--tvfx-dur) var(--tvfx-ease);
+}
+
+.BasicUI .basicappdetailssectionstyler_AppActionButton:focus-within,
+.BasicUI .basicappdetailssectionstyler_AppActionButton:has(.gpfocus) {
+  transform: scale(var(--tvfx-focus-scale));
+  box-shadow: var(--tvfx-focus-shadow);
+}
+
+.appactionbutton_ShutdownAppButton {
+  transition: transform var(--tvfx-dur) var(--tvfx-spring),
+    box-shadow var(--tvfx-dur) var(--tvfx-ease);
+}
+
+.appactionbutton_ShutdownAppButton.gpfocus {
+  transform: scale(1.1);
+  box-shadow: var(--tvfx-focus-shadow);
+}
+
+.BasicUI .appdetailsplaysection_MenuButton {
+  transition: transform var(--tvfx-dur) var(--tvfx-spring),
+    box-shadow var(--tvfx-dur) var(--tvfx-ease);
+}
+
+.BasicUI .appdetailsplaysection_MenuButton.Focusable:focus,
+.BasicUI .appdetailsplaysection_MenuButton.gpfocus {
+  transform: scale(1.1);
+  box-shadow: var(--tvfx-focus-shadow);
+}
+
+/* --------------------------------------------------------------------------
+   Spiele-Kacheln: Skalierung, Parallax, Glanz
+   -------------------------------------------------------------------------- */
+.BasicUI .appportrait_LibraryItemBox.appportrait_LibraryItemBox {
+  transform: perspective(900px) rotateX(0deg) rotateY(0deg) scale(1);
+  transition: transform var(--tvfx-dur) var(--tvfx-spring),
+    box-shadow var(--tvfx-dur) var(--tvfx-ease) !important;
+}
+
+.BasicUI .appportrait_LibraryItemBox.appportrait_LibraryItemBox.Focusable:focus,
+.BasicUI .appportrait_LibraryItemBox.appportrait_LibraryItemBox.gpfocus {
+  transform: perspective(900px) rotateX(0deg) rotateY(0deg) scale(var(--tvfx-card-scale));
+  animation: var(--tvfx-parallax) !important;
+  z-index: 12;
+}
+
+.appportrait_Draggable:has(.appportrait_LibraryItemBox.Focusable:focus),
+.appportrait_Draggable:has(.appportrait_LibraryItemBox.gpfocus) {
+  position: relative;
+  z-index: 20;
+}
+
+.BasicUI .appportrait_LibraryItemBox.appportrait_LibraryItemBox::after {
+  background: radial-gradient(120% 70% at 50% 0%, rgba(255, 255, 255, 0.4) 0%,
+    rgba(255, 255, 255, 0.1) 36%, rgba(255, 255, 255, 0) 62%);
+  background-size: 220% 220%;
+  border-radius: inherit;
+  mix-blend-mode: soft-light;
+  opacity: 0 !important;
+  animation: none !important;
+  transition: opacity 0.3s ease;
+}
+
+.BasicUI .appportrait_LibraryItemBox.appportrait_LibraryItemBox.Focusable:focus::after,
+.BasicUI .appportrait_LibraryItemBox.appportrait_LibraryItemBox.gpfocus::after {
+  opacity: var(--tvfx-gloss) !important;
+  animation: tvfx-glare 6.4s ease-in-out var(--tvfx-dur) infinite !important;
+}
+
+.basicgamecarousel_Featured .appportrait_LibraryItemBox.appportrait_LibraryItemBox {
+  --tvfx-card-scale: var(--tvfx-card-scale-wide);
+  transform-origin: 6% 50%;
+}
+
+.basicgamecarousel_Featured .appportrait_LibraryItemBox.appportrait_LibraryItemBox.Focusable:focus,
+.basicgamecarousel_Featured .appportrait_LibraryItemBox.appportrait_LibraryItemBox.gpfocus {
+  animation: var(--tvfx-parallax-wide) !important;
+}
+
+/* Fokus-Abstand in der „Zuletzt gespielt“-Reihe */
+.gamepadhomerecentgames_RecentGamesInnerContainer
+  .ReactVirtualized__Grid__innerScrollContainer > .Panel.Focusable {
+  transition: transform var(--tvfx-dur) var(--tvfx-spring);
+}
+
+.gamepadhomerecentgames_RecentGamesInnerContainer
+  .ReactVirtualized__Grid__innerScrollContainer
+  > .Panel:is(.gpfocuswithin, :has(.appportrait_LibraryItemBox.gpfocus)) ~ .Panel.Focusable,
+.gamepadhomerecentgames_RecentGamesInnerContainer
+  .ReactVirtualized__Grid__innerScrollContainer
+  > .Panel:has(.appportrait_LibraryItemBox.Focusable:focus) ~ .Panel.Focusable {
+  transform: translateX(calc(var(--tvfx-focus-gap) / 2));
+}
+
+.gamepadhomerecentgames_RecentGamesInnerContainer
+  .ReactVirtualized__Grid__innerScrollContainer
+  > .Panel.Focusable:has(~ .Panel:is(
+      .gpfocuswithin,
+      :has(.appportrait_LibraryItemBox.gpfocus),
+      :has(.appportrait_LibraryItemBox.Focusable:focus)
+    )) {
+  transform: translateX(calc(0px - var(--tvfx-focus-gap) / 2));
+}
+
+.gamepadhomerecentgames_RecentGamesInnerContainer
+  .ReactVirtualized__Grid__innerScrollContainer
+  > .Panel:is(.gpfocuswithin, :has(.basicgamecarousel_Featured .gpfocus)):has(.basicgamecarousel_Featured)
+  ~ .Panel.Focusable,
+.gamepadhomerecentgames_RecentGamesInnerContainer
+  .ReactVirtualized__Grid__innerScrollContainer
+  > .Panel:has(.basicgamecarousel_Featured .Focusable:focus) ~ .Panel.Focusable {
+  transform: translateX(calc((var(--tvfx-card-scale-wide) - 1) * 285% + var(--tvfx-focus-gap)));
+}
+
+.gamepadhomerecentgames_RecentGamesInnerContainer
+  .ReactVirtualized__Grid__innerScrollContainer
+  > .Panel:is(.basicgamecarousel_FeaturedSeparator, :has(.basicgamecarousel_FeaturedSeparator)) {
+  transition: transform var(--tvfx-dur) var(--tvfx-spring);
+}
+
+.gamepadhomerecentgames_RecentGamesInnerContainer
+  .ReactVirtualized__Grid__innerScrollContainer
+  > .Panel:is(.gpfocuswithin, :has(.basicgamecarousel_Featured .gpfocus)):has(.basicgamecarousel_Featured)
+  ~ .Panel:is(.basicgamecarousel_FeaturedSeparator, :has(.basicgamecarousel_FeaturedSeparator)),
+.gamepadhomerecentgames_RecentGamesInnerContainer
+  .ReactVirtualized__Grid__innerScrollContainer
+  > .Panel:has(.basicgamecarousel_Featured .Focusable:focus)
+  ~ .Panel:is(.basicgamecarousel_FeaturedSeparator, :has(.basicgamecarousel_FeaturedSeparator)) {
+  transform: translateX(calc((var(--tvfx-card-scale-wide) - 1) * 35vw + var(--tvfx-focus-gap)));
+}
+
+.LowPerfMode .appportrait_LibraryItemBox.appportrait_LibraryItemBox.gpfocus,
+.LowPerfMode .appportrait_LibraryItemBox.appportrait_LibraryItemBox.gpfocus::after {
+  animation: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Hauptmenü (Steam-Taste)
+   -------------------------------------------------------------------------- */
+.mainmenu_Menu [role="menuitem"] {
+  transform: none !important;
+  transform-origin: 50% 50% !important;
+  animation: none !important;
+  transition: transform var(--tvfx-dur) var(--tvfx-spring),
+    box-shadow var(--tvfx-dur) var(--tvfx-ease) !important;
+}
+
+.mainmenu_Menu [role="menuitem"].gpfocus,
+.mainmenu_Menu [role="menuitem"]:focus {
+  transform: scale(var(--tvfx-focus-scale)) !important;
+  box-shadow: var(--tvfx-focus-shadow);
+}
+
+/* Im Spiel: Navigationsspalte */
+._xfZ18oWU_NavigationMenuItem {
+  animation: none !important;
+  transform: none !important;
+  transform-origin: 50% 50%;
+  transition: transform var(--tvfx-dur) var(--tvfx-spring),
+    box-shadow var(--tvfx-dur) var(--tvfx-ease);
+}
+
+._xfZ18oWU_NavigationMenuItem.gpfocus,
+._xfZ18oWU_NavigationMenuItem:hover {
+  transform: scale(var(--tvfx-focus-scale)) !important;
+  box-shadow: var(--tvfx-focus-shadow);
+}
+
+._xfZ18oWU_NavigationMenuItem._xfZ18oWU_SwitchAppsTitle {
+  box-shadow: none;
+  transform: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Quick Access Menu
+   -------------------------------------------------------------------------- */
+.quickaccessmenu_QuickAccessMenu {
+  --tvfx-row-scale: 1;
+}
+
+.quickaccessmenu_Tab {
+  animation: none !important;
+  transition: transform var(--tvfx-dur) var(--tvfx-spring) !important;
+}
+
+.quickaccessmenu_Tab.gpfocus,
+.gpfocus .quickaccessmenu_Tab,
+.quickaccessmenu_Tab.quickaccessmenu_Selected.gpfocus {
+  transform: scale(var(--tvfx-focus-scale));
+}
+
+/* --------------------------------------------------------------------------
+   Bildschirmtastatur
+   -------------------------------------------------------------------------- */
+.virtualkeyboard_Keyboard.DefaultTheme .virtualkeyboard_KeyboardKey {
+  transition: transform 0.22s var(--tvfx-spring), box-shadow 0.2s ease;
+}
+
+.virtualkeyboard_Keyboard.DefaultTheme .virtualkeyboard_KeyboardKey.virtualkeyboard_Focused {
+  transform: scale(1.14);
+  box-shadow: 0 10px 20px -4px rgba(0, 0, 0, 0.6) !important;
+  z-index: 3;
+}
+
+.virtualkeyboard_Keyboard.DefaultTheme .virtualkeyboard_KeyboardKey.virtualkeyboard_Touched {
+  transform: scale(0.95);
+}

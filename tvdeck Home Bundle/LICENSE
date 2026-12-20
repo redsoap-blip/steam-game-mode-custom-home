@@ -22,8 +22,8 @@ SOFTWARE.
 
 ---
 
-This standalone theme is extracted from the tvdeck theme,
-https://github.com/redsoap-blip/tvdeck, which is derived from tvOS Deck by
-K€YOZ, https://github.com/zoyekerako/tvos-deck, released under the MIT License
-reproduced above. That copyright notice and permission notice apply to the
-upstream work and to this derivative. No font files are bundled.
+This repository contains standalone CSS Loader themes extracted from the
+tvdeck theme, https://github.com/redsoap-blip/tvdeck, which is derived from
+tvOS Deck by K€YOZ, https://github.com/zoyekerako/tvos-deck, released under
+the MIT License reproduced above. That copyright notice and permission notice
+apply to the upstream work and to these derivatives. No font files are bundled.

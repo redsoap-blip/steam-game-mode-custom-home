@@ -1,0 +1,61 @@
+/* ==========================================================================
+   tvdeck Focus Effect – Design-Tokens
+   Wird in alle Steam-Fenster injiziert (Big Picture, Hauptmenü, QAM, Toasts).
+   Die Optionen im CSS Loader überschreiben einzelne Variablen.
+   ========================================================================== */
+
+:root {
+  /* ---- Fokus-Effekt ----------------------------------------------------- */
+  --tvfx-focus-scale: 1.06;     /* Buttons, Tabs, Menüeinträge */
+  --tvfx-row-scale: 1.015;      /* breite Listenzeilen */
+  --tvfx-card-scale: 1.1;       /* Spiele-Kacheln */
+  --tvfx-card-scale-wide: 1.05; /* breite Kacheln (erste Kachel der Startseite) */
+  --tvfx-focus-gap: 24px;       /* Gesamt-Lücke um die fokussierte Kachel (je 12px links/rechts) */
+  --tvfx-focus-shadow: 0 14px 28px -6px rgba(0, 0, 0, 0.55), 0 4px 10px rgba(0, 0, 0, 0.28);
+  --tvfx-parallax: tvfx-parallax 6.4s ease-in-out var(--tvfx-dur) infinite;
+  --tvfx-parallax-wide: tvfx-parallax-soft 6.4s ease-in-out var(--tvfx-dur) infinite;
+  --tvfx-gloss: 1;
+
+  /* ---- Bewegung --------------------------------------------------------- */
+  --tvfx-dur: 0.3s;
+  --tvfx-spring: cubic-bezier(0.25, 1.3, 0.4, 1);
+  --tvfx-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* --------------------------------------------------------------------------
+   Animationen
+   -------------------------------------------------------------------------- */
+
+/* Leichtes „Schweben“ der fokussierten Kachel */
+@keyframes tvfx-parallax {
+  0%   { transform: perspective(900px) rotateX(0deg) rotateY(0deg) scale(var(--tvfx-card-scale)); }
+  25%  { transform: perspective(900px) rotateX(2.2deg) rotateY(-3deg) scale(var(--tvfx-card-scale)); }
+  75%  { transform: perspective(900px) rotateX(-1.6deg) rotateY(3deg) scale(var(--tvfx-card-scale)); }
+  100% { transform: perspective(900px) rotateX(0deg) rotateY(0deg) scale(var(--tvfx-card-scale)); }
+}
+
+/* Halbe Neigung für breite Kacheln – sonst wirkt die Perspektive zu stark */
+@keyframes tvfx-parallax-soft {
+  0%   { transform: perspective(1400px) rotateX(0deg) rotateY(0deg) scale(var(--tvfx-card-scale)); }
+  25%  { transform: perspective(1400px) rotateX(1.2deg) rotateY(-1.4deg) scale(var(--tvfx-card-scale)); }
+  75%  { transform: perspective(1400px) rotateX(-0.9deg) rotateY(1.4deg) scale(var(--tvfx-card-scale)); }
+  100% { transform: perspective(1400px) rotateX(0deg) rotateY(0deg) scale(var(--tvfx-card-scale)); }
+}
+
+/* Lichtreflex, der synchron zur Parallax-Bewegung über die Kachel wandert */
+@keyframes tvfx-glare {
+  0%   { background-position: 50% 0%; }
+  25%  { background-position: 18% 8%; }
+  75%  { background-position: 82% 4%; }
+  100% { background-position: 50% 0%; }
+}
+
+/* Bewegung reduzieren: Steam-Einstellung „Bewegung reduzieren“ / Low-Perf */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --tvfx-parallax: none;
+    --tvfx-parallax-wide: none;
+    --tvfx-dur: 0.12s;
+    --tvfx-spring: ease-out;
+  }
+}

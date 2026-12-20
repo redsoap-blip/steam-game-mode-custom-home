@@ -1,0 +1,19 @@
+/* Bright home background artwork (ported from tvdeck's Top Shelf styling). */
+
+.gamepadhomerecentgames_RecentGamesBackgroundImage {
+  opacity: 1;
+  filter: brightness(0.94) saturate(1.06) !important;
+}
+
+.gamepadhomerecentgames_RecentGamesBackgroundImages .gamepadhomerecentgames_RecentGamesBackground {
+  animation: none !important;
+}
+
+.gamepadhomerecentgames_RecentGamesBackgroundContainer,
+.gamepadhomerecentgames_RecentGamesBackgroundImages {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 48%, rgba(0, 0, 0, 0.55) 74%, rgba(0, 0, 0, 0) 100%) !important;
+}
+
+.basicgamecarousel_CarouselCapsuleBackgroundGlow {
+  display: none;
+}

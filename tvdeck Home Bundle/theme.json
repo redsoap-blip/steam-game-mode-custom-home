@@ -1,0 +1,105 @@
+{
+  "name": "tvdeck Home Bundle",
+  "description": "Combines tvdeck Focus Effect, Recent Games At Bottom, Titles Above Cards and Hide Friends Playing into one standalone theme, with an optional bright home background.",
+  "version": "1.1.0",
+  "author": "Honchane",
+  "manifest_version": 9,
+  "tabs": {
+    "all": [
+      "SP",
+      "QuickAccess",
+      "MainMenu",
+      "notificationtoasts.*"
+    ],
+    "sp": [
+      "SP"
+    ],
+    "menu": [
+      "MainMenu"
+    ],
+    "qam": [
+      "QuickAccess"
+    ],
+    "default": [
+      "all"
+    ]
+  },
+  "inject": {
+    "css/tokens.css": [],
+    "css/focus.css": [],
+    "css/recent-games-at-bottom.css": [
+      "sp"
+    ],
+    "css/titles-above-cards.css": [
+      "sp"
+    ],
+    "css/hide-friends-playing.css": [
+      "sp"
+    ]
+  },
+  "patches": {
+    "Bright Background": {
+      "type": "checkbox",
+      "default": "Yes",
+      "values": {
+        "No": {},
+        "Yes": {
+          "css/options/bright-background.css": [
+            "sp"
+          ]
+        }
+      }
+    },
+    "Focus Effect": {
+      "type": "dropdown",
+      "default": "Apple TV (Parallax)",
+      "values": {
+        "Apple TV (Parallax)": {},
+        "Subtle": {
+          "--tvfx-card-scale": [
+            "1.05"
+          ],
+          "--tvfx-focus-scale": [
+            "1.03"
+          ],
+          "--tvfx-parallax": [
+            "none"
+          ],
+          "--tvfx-gloss": [
+            "0.5"
+          ],
+          "--tvfx-card-scale-wide": [
+            "1.025"
+          ],
+          "--tvfx-parallax-wide": [
+            "none"
+          ]
+        },
+        "Off": {
+          "--tvfx-card-scale": [
+            "1"
+          ],
+          "--tvfx-focus-scale": [
+            "1"
+          ],
+          "--tvfx-row-scale": [
+            "1"
+          ],
+          "--tvfx-parallax": [
+            "none"
+          ],
+          "--tvfx-gloss": [
+            "0"
+          ],
+          "--tvfx-card-scale-wide": [
+            "1"
+          ],
+          "--tvfx-parallax-wide": [
+            "none"
+          ]
+        }
+      }
+    }
+  },
+  "id": "a3f5c2d1-7b64-4e9a-9c2f-5d81b6e4f023"
+}
