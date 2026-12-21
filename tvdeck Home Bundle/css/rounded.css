@@ -1,0 +1,350 @@
+/* ==========================================================================
+   tvdeck Rounded – 全局圆角
+   把 tvdeck 的圆角体系单独套用到 Steam 游戏模式界面：
+   只改 border-radius 与圆角所需的裁剪（overflow / clip-path），
+   不改颜色、背景、阴影、字体或布局。
+   圆角大小取自 tokens.css 的 --tvrd-r-*，由 Corner Size 选项切换。
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   焦点环（Steam 给没有自带焦点样式的元素画的轮廓）
+   -------------------------------------------------------------------------- */
+.focusring_FocusRing {
+  border-radius: var(--tvrd-r-m) !important;
+}
+
+/* --------------------------------------------------------------------------
+   按钮
+   -------------------------------------------------------------------------- */
+button.gamepaddialog_Button.DialogButton,
+button.gamepaddialog_Button.DialogButton:enabled,
+button.gamepaddialog_Button.DialogButton:enabled:active:hover {
+  border-radius: var(--tvrd-r-pill) !important;
+}
+
+/* Decky FontPicker 字体卡：高度远超普通按钮，不能套胶囊圆角，改用 --tvrd-r-l */
+button.gamepaddialog_Button.DialogButton:has(.fp-font-row),
+button.gamepaddialog_Button.DialogButton:enabled:has(.fp-font-row) {
+  border-radius: var(--tvrd-r-l) !important;
+}
+
+/* 下拉按钮保持中等圆角，不跟随其它按钮变胶囊 */
+button.gamepaddropdown_DropDownControlButton.DialogButton {
+  border-radius: var(--tvrd-r-s) !important;
+}
+
+.downloads_Button,
+.downloads_PauseResumeButton,
+.downloads_ToggleButton,
+.downloads_RemoveAllButton,
+.appportrait_LibraryItemActionButton {
+  border-radius: var(--tvrd-r-pill) !important;
+}
+
+/* --------------------------------------------------------------------------
+   设置行与输入控件
+   -------------------------------------------------------------------------- */
+.gamepaddialog_Field {
+  border-radius: var(--tvrd-r-s) !important;
+}
+
+.gamepaddialog_BasicTextInput,
+.BasicUI .gamepaddialog_BasicTextInput {
+  border-radius: var(--tvrd-r-s) !important;
+}
+
+.gamepaddialog_Toggle,
+.gamepaddialog_ToggleRail {
+  border-radius: var(--tvrd-r-pill) !important;
+}
+
+.gamepadslider_SliderTrack {
+  border-radius: var(--tvrd-r-pill) !important;
+}
+
+.gamepadslider_EditableValue {
+  border-radius: var(--tvrd-r-xs) !important;
+}
+
+.DialogCheckbox {
+  border-radius: var(--tvrd-r-xs) !important;
+}
+
+.progressbar_ProgressBar,
+.progressbar_ProgressBar .progressbar_Percent {
+  border-radius: var(--tvrd-r-pill) !important;
+}
+
+/* --------------------------------------------------------------------------
+   上下文菜单（选项键 ☰）
+   -------------------------------------------------------------------------- */
+.gamepadcontextmenu_contextMenuContents {
+  border-radius: var(--tvrd-r-xl) !important;
+}
+
+.gamepadcontextmenu_contextMenu {
+  border-radius: var(--tvrd-r-l) !important;
+}
+
+/* 菜单项：!important 用于压过 Steam 的
+   `.BasicUIContextMenu .<hash> { border-radius: 0 }`（特异性 0,2,0）。 */
+.gamepadcontextmenu_contextMenuItem {
+  border-radius: var(--tvrd-r-s) !important;
+}
+
+/* --------------------------------------------------------------------------
+   对话框 / 模态窗
+   -------------------------------------------------------------------------- */
+.gamepaddialog_ModalPosition > .gamepaddialog_GamepadDialogContent {
+  border-radius: var(--tvrd-r-xl) !important;
+}
+
+/* --------------------------------------------------------------------------
+   标签栏与顶栏
+   -------------------------------------------------------------------------- */
+.gamepadtabbedpage_FixCenterAlignScroll,
+.gamepadtabbedpage_Tab,
+.gamepadtabbedpage_SortAndFilterButton {
+  border-radius: var(--tvrd-r-pill) !important;
+}
+
+.gamepadtabbedpage_SortAndFilterContainer {
+  border-radius: var(--tvrd-r-l) !important;
+}
+
+.header_HeaderItem,
+.header_VolumePopin {
+  border-radius: var(--tvrd-r-pill) !important;
+}
+
+.header_HeaderDownloadProgressBarBackground {
+  border-radius: var(--tvrd-r-pill) !important;
+  overflow: hidden;
+}
+
+.header_CurrentUserAvatar,
+.header_CurrentUserAvatar img {
+  border-radius: 50% !important;
+  overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   库 / 搜索 / 下载 / 筛选
+   -------------------------------------------------------------------------- */
+.gamepadlibrary_AppGridFilterHeaderAsButton {
+  border-radius: var(--tvrd-r-pill) !important;
+}
+
+.BasicUI .allcollections_Collection {
+  border-radius: var(--tvrd-r-m) !important;
+  overflow: hidden;
+}
+
+.steamdeckcompatfilter_CompatFilterDialog {
+  border-radius: var(--tvrd-r-l) !important;
+  overflow: hidden;
+}
+
+.BasicUI .appfilterpane_Container .appfilterpane_FilterArea .appfilterpane_FilterBucket {
+  border-radius: var(--tvrd-r-m) !important;
+}
+
+.gamepadsearch_ResultTemplateImage {
+  border-radius: var(--tvrd-r-xs) !important;
+  overflow: hidden;
+}
+
+.downloads_SectionItem {
+  border-radius: var(--tvrd-r-m) !important;
+  overflow: hidden;
+}
+
+.downloads_ProgressBar {
+  border-radius: var(--tvrd-r-pill) !important;
+}
+
+/* --------------------------------------------------------------------------
+   首页 / 库封面卡片
+   overflow: hidden 负责裁剪封面图，否则圆角只作用于容器底色。
+   -------------------------------------------------------------------------- */
+.BasicUI .appportrait_LibraryItemBox.appportrait_LibraryItemBox {
+  border-radius: var(--tvrd-r-card) !important;
+  overflow: hidden !important;
+}
+
+.BasicUI .appportrait_LibraryItemBoxSubscript {
+  border-radius: 0 0 var(--tvrd-r-xs) var(--tvrd-r-xs) !important;
+}
+
+.basicgamecarousel_TextBoxCarouselContents {
+  border-radius: var(--tvrd-r-card) !important;
+}
+
+/* --------------------------------------------------------------------------
+   游戏详情页
+   -------------------------------------------------------------------------- */
+.BasicUI .basicappdetailssectionstyler_AppActionButton {
+  border-radius: var(--tvrd-r-pill) !important;
+  overflow: hidden;
+}
+
+.appactionbutton_ShutdownAppButton,
+.BasicUI .appdetailsplaysection_MenuButton {
+  border-radius: 50% !important;
+}
+
+.BasicUI .appdetailssection_AppDetailsSectionContainer.appdetailssection_RightColumnSection {
+  border-radius: var(--tvrd-r-l) !important;
+  overflow: hidden;
+}
+
+.BasicUI .appdetailssection_Highlight {
+  border-radius: var(--tvrd-r-m) !important;
+}
+
+.BasicUI .appactivityday_Event,
+.apppartnereventspage_PartnerEvent,
+.BasicUI .spotlightgameplaysummary_SummaryCarouselContainer,
+.appdetailsachievementssection_AchievementCarouselItem,
+.appdetailsdlcsection_Item,
+.appdetailsdlcsection_Remainder,
+.BasicUI .appdetailscommunityfeed_CommunityItem,
+.appdetailsgameinfopanel_DeckVerifiedInfo,
+.recentlycompleted_RecentlyCompletedItem {
+  border-radius: var(--tvrd-r-m) !important;
+  overflow: hidden;
+}
+
+.spotlightgameplaysummary_SummaryScreenshot,
+.spotlightgameplaysummary_SummaryScreenshot > img:first-child,
+.appdetailsscreenshotssection_Thumbnail,
+.appdetailsscreenshotssection_Thumbnail > img:first-child,
+.appactivityday_PartnerEventMediumImage_Image {
+  border-radius: var(--tvrd-r-s) !important;
+}
+
+.BasicUI .appdetailsprimarylinkssection_Anchor {
+  border-radius: var(--tvrd-r-pill) !important;
+}
+
+.BasicUI .basicappdetailssectionstyler_DeckVerifiedFeedbackContainer,
+.BasicUI .basicappdetailssectionstyler_DeckVerifiedFeedbackConfirmationContainer {
+  border-radius: var(--tvrd-r-l) !important;
+}
+
+/* --------------------------------------------------------------------------
+   设置页左侧分类
+   -------------------------------------------------------------------------- */
+.gamepadpagedsettings_PagedSettingsDialog_PageListItem {
+  border-radius: var(--tvrd-r-m) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Quick Access Menu（… 键）
+   QAM 是独立窄窗口，面板元素内部宽度可能大于窗口宽度（好友页 854px），
+   所以用 clip-path 把可见窗口范围裁成圆角，而不是给元素本身加 border-radius。
+   -------------------------------------------------------------------------- */
+.quickaccessmenu_QuickAccessMenu {
+  clip-path: inset(0 calc(100% - min(100vw, 100%)) 0 0 round var(--tvrd-r-xl));
+}
+
+.quickaccessmenu_Tab {
+  border-radius: var(--tvrd-r-l) !important;
+}
+
+.quickaccessmenu_KeyboardButton,
+.quickaccesscontrols_LowBattery {
+  border-radius: var(--tvrd-r-s) !important;
+}
+
+.standardtemplates_StandardTemplateContainer,
+.shorttemplates_StandardTemplateContainer {
+  border-radius: var(--tvrd-r-m) !important;
+  overflow: hidden;
+}
+
+.soundtrackcontrols_IconButton {
+  border-radius: 50% !important;
+}
+
+/* --------------------------------------------------------------------------
+   主菜单（Steam 键）
+   -------------------------------------------------------------------------- */
+.mainmenu_Menu {
+  border-radius: var(--tvrd-r-xl) !important;
+  overflow: hidden;
+  overflow: clip;
+}
+
+.mainmenu_Menu [role="menuitem"] {
+  border-radius: var(--tvrd-r-m) !important;
+}
+
+/* 行容器自带 overflow:hidden 且圆角为 0；聚焦项放大后会超出容器，
+   直角裁剪掉菜单项自身的圆角（灰色高亮变方角）。让容器圆角与菜单项一致。 */
+.mainmenu_Menu > div:has(> [role="menuitem"]) {
+  border-radius: var(--tvrd-r-m) !important;
+}
+
+.mainmenu_Menu.mainmenu_Collapsed > div > [role="menuitem"].mainmenu_Active {
+  border-radius: var(--tvrd-r-s) !important;
+}
+
+.mainmenu_Menu.mainmenu_Collapsed > div:has(> [role="menuitem"]) {
+  border-radius: var(--tvrd-r-s) !important;
+}
+
+.mainmenu_CurrentUserAvatar,
+.mainmenu_CurrentUserAvatar img {
+  border-radius: 50% !important;
+  overflow: hidden;
+}
+
+._xfZ18oWU_NavigationColumn {
+  border-radius: var(--tvrd-r-xl) !important;
+}
+
+._xfZ18oWU_NavigationMenuItem {
+  border-radius: var(--tvrd-r-m) !important;
+}
+
+._xfZ18oWU_AppColumn,
+._xfZ18oWU_AppColumn._xfZ18oWU_FocusedColumn {
+  border-radius: var(--tvrd-r-xl) !important;
+  overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   通知 / Toast
+   -------------------------------------------------------------------------- */
+.shorttemplates_ShortTemplate {
+  border-radius: var(--tvrd-r-m) !important;
+  overflow: hidden;
+}
+
+.shorttemplates_ShortTemplate .shorttemplates_ShortLogoDimensions {
+  border-radius: var(--tvrd-r-s) !important;
+  overflow: hidden;
+}
+
+.standardtemplates_StandardTemplate,
+.notificationcontent_StandardTemplate,
+.notificationcontent_PinnedTemplate {
+  border-radius: var(--tvrd-r-m) !important;
+  overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   屏幕键盘
+   -------------------------------------------------------------------------- */
+.virtualkeyboard_Keyboard {
+  border-radius: var(--tvrd-r-xl) var(--tvrd-r-xl) 0 0 !important;
+}
+
+.virtualkeyboard_KeyboardKey {
+  border-radius: var(--tvrd-r-key) !important;
+}
+
+.virtualkeyboard_KeyboardKey.virtualkeyboard_Touched::after {
+  border-radius: inherit !important;
+}

@@ -1,7 +1,7 @@
 {
   "name": "tvdeck Home Bundle",
-  "description": "Combines tvdeck Focus Effect, Recent Games At Bottom, Titles Above Cards and Hide Friends Playing into one standalone theme, with an optional bright home background.",
-  "version": "1.1.0",
+  "description": "Combines tvdeck Focus Effect, Global Rounded Corners (with size and optional Card Lift), Recent Games At Bottom, Titles Above Cards and Hide Friends Playing into one standalone theme, with an optional bright home background.",
+  "version": "1.2.0",
   "author": "Honchane",
   "manifest_version": 9,
   "tabs": {
@@ -96,6 +96,81 @@
           ],
           "--tvfx-parallax-wide": [
             "none"
+          ]
+        }
+      }
+    },
+    "Rounded Corners": {
+      "type": "checkbox",
+      "default": "Yes",
+      "values": {
+        "No": {},
+        "Yes": {
+          "css/rounded.css": []
+        }
+      }
+    },
+    "Corner Size": {
+      "type": "dropdown",
+      "default": "Standard",
+      "values": {
+        "Standard": {},
+        "Rounder": {
+          "--tvrd-r-xs": [
+            "12px"
+          ],
+          "--tvrd-r-s": [
+            "16px"
+          ],
+          "--tvrd-r-m": [
+            "22px"
+          ],
+          "--tvrd-r-l": [
+            "28px"
+          ],
+          "--tvrd-r-xl": [
+            "36px"
+          ],
+          "--tvrd-r-card": [
+            "16px"
+          ],
+          "--tvrd-r-key": [
+            "14px"
+          ]
+        },
+        "Squarer": {
+          "--tvrd-r-xs": [
+            "4px"
+          ],
+          "--tvrd-r-s": [
+            "6px"
+          ],
+          "--tvrd-r-m": [
+            "10px"
+          ],
+          "--tvrd-r-l": [
+            "14px"
+          ],
+          "--tvrd-r-xl": [
+            "18px"
+          ],
+          "--tvrd-r-card": [
+            "6px"
+          ],
+          "--tvrd-r-key": [
+            "6px"
+          ]
+        }
+      }
+    },
+    "Card Lift": {
+      "type": "checkbox",
+      "default": "No",
+      "values": {
+        "No": {},
+        "Yes": {
+          "css/options/card-lift.css": [
+            "sp"
           ]
         }
       }

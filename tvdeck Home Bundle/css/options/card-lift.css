@@ -1,0 +1,33 @@
+/* ==========================================================================
+   tvdeck Rounded – Card Lift（可选）
+   首页 / 库封面卡片的完整外观，取自 tvdeck 的 home-card-lift.css：
+   12px 圆角 + 裁剪 + 玻璃底色 + 顶棱高光 + 1px 描边 + 休止/聚焦阴影。
+   关闭时只保留 rounded.css 的圆角与裁剪。
+   ========================================================================== */
+
+.BasicUI .appportrait_LibraryItemBox.appportrait_LibraryItemBox {
+  border-radius: var(--tvrd-r-card) !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  /* 玻璃底：图片未铺满或加载中时露出，不参与图片区的视觉 */
+  background-color: rgba(28, 28, 31, 0.86) !important;
+  /* 顶棱高光：画在边框上，不会被封面图盖住 */
+  border-top: 1px solid rgba(255, 255, 255, 0.16) !important;
+  /* 1px 圆角描边：outline 不占布局，也不受 overflow 裁剪 */
+  outline: 1px solid rgba(255, 255, 255, 0.08) !important;
+  outline-offset: -1px !important;
+  box-shadow: var(--tvrd-card-rest-shadow) !important;
+  transition:
+    transform var(--tvrd-dur) var(--tvrd-spring),
+    filter 0.18s ease,
+    box-shadow var(--tvrd-dur) var(--tvrd-ease),
+    border-color 0.18s ease !important;
+}
+
+.BasicUI .appportrait_LibraryItemBox.appportrait_LibraryItemBox.Focusable:focus,
+.BasicUI .appportrait_LibraryItemBox.appportrait_LibraryItemBox.gpfocus {
+  border-top-color: rgba(255, 255, 255, 0.34) !important;
+  outline-color: rgba(255, 255, 255, 0.2) !important;
+  filter: brightness(1.07) saturate(1.04) !important;
+  box-shadow: var(--tvrd-card-shadow) !important;
+}

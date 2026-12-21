@@ -8,8 +8,8 @@
 
 | 主题 | 作用 | 版本 |
 | --- | --- | --- |
-| [tvdeck Home Bundle](tvdeck%20Home%20Bundle/) | 合并 tvdeck Focus Effect、Recent Games At Bottom、Titles Above Cards 与 Hide Friends Playing，并提供明亮背景开关与焦点效果选项。 | 1.1.0 |
-| [Home Card Lift](Home%20Card%20Lift/) | 给主界面与库的封面瓦片加上 12px 圆角并真正裁剪封面，配顶部 1px 亮棱与 1px 内描边，静息即有柔和投影，聚焦时阴影更大更软。 | 1.0.2 |
+| [tvdeck Home Bundle](tvdeck%20Home%20Bundle/) | 合并 tvdeck Focus Effect、全局圆角（含尺寸与可选 Card Lift）、Recent Games At Bottom、Titles Above Cards 与 Hide Friends Playing，并提供明亮背景开关与焦点效果选项。 | 1.2.0 |
+| [Home Card Lift](Home%20Card%20Lift/) | 给主界面与库的封面瓦片加上 12px 圆角并真正裁剪封面，配顶部 1px 亮棱与 1px 内描边，静息即有柔和投影，聚焦时阴影更大更软。已并入 `tvdeck Home Bundle` 的 **Card Lift** 选项，新 Release 不再单独发布。 | 1.0.2 |
 | [Clean Gameview C](Clean%20Gameview%20C/) | 清理游戏内界面：调整播放栏、游戏头图与 Logo，可切换播放栏样式、对齐方式，并可选显示 Steam Cloud 标识。 | 1.7.1 |
 
 > **注意**：`tvdeck Home Bundle` 开启后会隐藏 Recent Games 下方的整个 Home tabs 内容区——原本那排「最近已在此设备上更新」等 shelf 会被整体移除，所以不会再从卡片下面透出或叠在一起。关掉主题即可恢复。
