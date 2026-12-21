@@ -1,7 +1,7 @@
 {
   "name": "Clean Gameview C",
   "author": "Honchane",
-  "version": "1.7.1",
+  "version": "1.7.2",
   "manifest_version": 9,
   "inject": {
     "shared.css": [
@@ -10,7 +10,7 @@
   },
   "patches": {
     "Play Bar Style": {
-      "type": "dropdown",
+      "type": "slider",
       "default": "Transparent",
       "values": {
         "Transparent": {
@@ -31,7 +31,7 @@
       }
     },
     "Alignment": {
-      "type": "dropdown",
+      "type": "slider",
       "default": "Zoom-Center",
       "values": {
         "Zoom-Center": {},
