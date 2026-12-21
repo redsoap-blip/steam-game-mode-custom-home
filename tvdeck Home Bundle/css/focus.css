@@ -105,7 +105,8 @@ button.gamepaddialog_Button.DialogButton[disabled].gpfocus {
 .gamepadcontextmenu_contextMenuItem.gamepadcontextmenu_Focused,
 .gamepadcontextmenu_contextMenuItem.gamepadcontextmenu_active {
   transform: scale(1.03);
-  box-shadow: var(--tvfx-focus-shadow);
+  /* 菜单面板 overflow:hidden（Steam 滚动容器），大阴影会被裁成硬边，这里不加阴影 */
+  box-shadow: none !important;
   z-index: 1;
 }
 
@@ -189,6 +190,25 @@ button.gamepaddialog_Button.DialogButton[disabled].gpfocus {
 .BasicUI .appdetailsplaysection_MenuButton.gpfocus {
   transform: scale(1.1);
   box-shadow: var(--tvfx-focus-shadow);
+}
+
+/* --------------------------------------------------------------------------
+   Kontextmenüs: 大底容器（tvdeck 风格玻璃面板包住菜单行；行本身保持 Steam 原生配色）
+   -------------------------------------------------------------------------- */
+.gamepadcontextmenu_contextMenuContents {
+  /* Steam 原生深蓝灰面板色（与菜单行同色，行融合成整块面板，只有悬停/聚焦行显形） */
+  background: rgb(35, 38, 46) !important;
+  padding: 18px !important;
+  box-sizing: border-box !important;
+  max-height: 100% !important;
+  box-shadow: none !important;
+}
+
+.gamepadcontextmenu_ContextMenuSeparator {
+  height: 1px !important;
+  min-height: 1px !important;
+  margin: 4px 8px !important;
+  background: rgba(255, 255, 255, 0.09) !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -367,4 +387,17 @@ button.gamepaddialog_Button.DialogButton[disabled].gpfocus {
 
 .virtualkeyboard_Keyboard.DefaultTheme .virtualkeyboard_KeyboardKey.virtualkeyboard_Touched {
   transform: scale(0.95);
+}
+
+/* CSS Loader plugin UI: keep first/last slider notch labels inside the panel
+   (Decky SliderField centers labels under the end notches, so long names clip). */
+.CSSLoader_ThemeListContainer [role="slider"] > div:last-child > div:first-child > div:last-child {
+  align-self: flex-start;
+  text-align: left;
+}
+
+.CSSLoader_ThemeListContainer [role="slider"] > div:last-child > div:last-child > div:last-child {
+  align-self: flex-end;
+  text-align: center;
+  margin-right: -10px;
 }

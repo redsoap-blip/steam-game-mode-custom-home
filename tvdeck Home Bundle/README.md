@@ -6,6 +6,7 @@ Standalone CSS Loader theme that combines the four tvdeck-derived home screen th
 - **Recent Games At Bottom** — docks the Recent Games card row with its name and playtime labels to the bottom of the home screen.
 - **Titles Above Cards** — moves game titles above their tiles in the Recent Games row and hides the redundant heading.
 - **Hide Friends Playing** — hides the friend avatars Steam draws on game tiles when friends are playing that game.
+- **Transparent Play Bar** — tvdeck's transparent game detail play bar/section with the thick-glass sticky header.
 - **Global Rounded Corners** — applies tvdeck's rounded-corner language across buttons, menus, panels, dialogs, the main menu, QAM, toasts, covers and more.
 
 It also adds a bright home background option matching tvdeck's Top Shelf styling.
@@ -13,10 +14,14 @@ It also adds a bright home background option matching tvdeck's Top Shelf styling
 ## Options
 
 - **Bright Background** (default `Yes`) — shows the large home background artwork at full brightness with tvdeck's gradient mask and without the colour glow under the tiles; turn it off for Steam's default dimmed artwork.
-- **Focus Effect** (default `Apple TV (Parallax)`) — choose `Apple TV (Parallax)`, `Subtle` or `Off`.
+- **Focus Effect** (slider, default `Apple TV (Parallax)`) — `Off` → `Subtle` → `Apple TV (Parallax)`.
 - **Rounded Corners** (default `Yes`) — enables the global rounded corners. Turn it off for Steam's default sharp corners.
-- **Corner Size** (default `Standard`) — choose `Standard`, `Rounder` or `Squarer` corner radii.
+- **Corner Size** (slider, default `Standard`) — `Squarer` → `Standard` → `Rounder` corner radii.
 - **Card Lift** (default `No`) — adds the former standalone Home Card Lift styling to Home and Library covers: rounded and clipped cover tiles with a 1px top highlight, 1px inner contour, soft resting shadow and a larger, softer shadow on focus. Replaces the separate Home Card Lift theme.
+- **Hide friends playing** (default `Yes`) — hides the friend avatars Steam draws on game tiles when friends are playing that game.
+- **Transparent Play Bar** (default `Yes`) — matches tvdeck's game detail page: fully transparent play bar/section and page root, with tvdeck's thick-glass sticky header when scrolled. Turn it off for Steam's default semi-transparent play bar strip.
+
+Rounded corners also cover the friend avatars in Quick Access, the game details friend section and activity feed, the friend hover popup, the `+N` remainder tile, achievement and review icons, the game info box art, the context menu and more; everything follows the `Rounded Corners` toggle and `Corner Size` slider.
 
 ## Install
 

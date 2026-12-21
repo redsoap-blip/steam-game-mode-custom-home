@@ -1,0 +1,168 @@
+/* ==========================================================================
+   tvdeck Home Bundle – Transparent Play Bar (optional, default Yes)
+   Full port of tvdeck's game detail page styling (tvdeck css/game.css):
+   transparent page root / play bar / play section, thick-glass sticky header,
+   play bar labels, round glass buttons, content section panels,
+   card/screenshot radii, header fade and title treatment.
+   Variables below are local to this option file; radius/motion reuse --tvrd-*
+   and focus scale/shadow reuse --tvfx-* from the bundle tokens.
+   ========================================================================== */
+
+/* Radii/clipping for game-detail panels, cards, screenshots, pills and round
+   buttons are NOT declared here: they come from css/rounded.css so the bundle
+   "Rounded Corners" toggle and "Corner Size" slider control them. */
+
+:root {
+  --tvpb-label: #ffffff;
+  --tvpb-label-2: rgba(235, 235, 245, 0.62);
+  --tvpb-label-3: rgba(235, 235, 245, 0.34);
+  --tvpb-fill: rgba(120, 120, 128, 0.3);
+  --tvpb-fill-2: rgba(120, 120, 128, 0.2);
+  --tvpb-fill-3: rgba(120, 120, 128, 0.12);
+  --tvpb-focus-bg: #ffffff;
+  --tvpb-focus-fg: #1c1c1e;
+  --tvpb-red: #ff453a;
+  --tvpb-glass-thick: rgba(34, 34, 38, 0.74);
+  --tvpb-backdrop: blur(34px) saturate(185%);
+}
+
+/* ==========================================================================
+   tvOS Deck – Spieleseite (nur Big Picture)
+   Vorbild: Produktseite der Apple-TV-App – großes Bild, das weich in den
+   Hintergrund ausläuft, weißer „Spielen“-Button, runde Glas-Buttons.
+   ========================================================================== */
+
+.BasicUI .basicappdetailssectionstyler_AppDetailsRoot {
+  background: transparent;
+}
+
+/* ---- Titelbild & Logo -------------------------------------------------- */
+.BasicUI .sharedappdetailsheader_ImgContainer {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, rgba(0, 0, 0, 0.4) 86%, rgba(0, 0, 0, 0) 100%);
+}
+
+.sharedappdetailsheader_TitleLogo {
+  filter: drop-shadow(0 6px 22px rgba(0, 0, 0, 0.5));
+}
+
+.sharedappdetailsheader_SVGTitle {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
+}
+
+/* ---- Spielleiste ------------------------------------------------------------ */
+.appdetailsplaysection_PlayBar,
+.BasicUI .basicappdetailssectionstyler_PlaySection {
+  background: transparent !important;
+}
+
+.appdetailsplaysection_StickyHeader {
+  background: var(--tvpb-glass-thick);
+  backdrop-filter: var(--tvpb-backdrop);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Statistik: kleine graue Überschrift, darunter der Wert */
+.BasicUI .appdetailsplaysection_PlayBarLabel {
+  color: var(--tvpb-label-2);
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.BasicUI .appdetailsplaysection_PlayBarDetailLabel,
+.BasicUI .appdetailsplaysection_LastPlayed .appdetailsplaysection_LastPlayedInfo {
+  color: var(--tvpb-label);
+  font-weight: 600 !important;
+}
+
+/* „Spielen“-Button: bewusst nicht umgestaltet – Steam-Standard bleibt,
+   Focus Effect (focus.css) liefert nur Skalierung/Schatten. */
+
+/* Stopp-Button (läuft gerade) */
+.appactionbutton_ShutdownAppButton {
+  background-color: var(--tvpb-fill) !important;
+  transition: transform var(--tvrd-dur) var(--tvrd-spring), background-color 0.15s ease;
+}
+
+.appactionbutton_ShutdownAppButton.gpfocus {
+  background-color: var(--tvpb-focus-bg) !important;
+  color: var(--tvpb-focus-fg) !important;
+  transform: scale(1.1);
+  box-shadow: var(--tvfx-focus-shadow);
+}
+
+.appactionbutton_ShutdownAppButton.gpfocus svg {
+  fill: var(--tvpb-focus-fg) !important;
+}
+
+.appactionbutton_ShutdownAppButton.gpfocus.appactionbutton_ForceShutdownButton {
+  background-color: var(--tvpb-red) !important;
+  color: #fff !important;
+}
+
+/* ---- Runde Glas-Buttons (Einstellungen, Favorit, Controller, Info) ------ */
+.BasicUI .appdetailsplaysection_MenuButton {
+  background-color: var(--tvpb-fill) !important;
+  transition: transform var(--tvrd-dur) var(--tvrd-spring), background-color 0.15s ease;
+}
+
+.BasicUI .appdetailsplaysection_MenuButton.Focusable:focus,
+.BasicUI .appdetailsplaysection_MenuButton.gpfocus {
+  background-color: var(--tvpb-focus-bg) !important;
+  color: var(--tvpb-focus-fg) !important;
+  transform: scale(1.1);
+  box-shadow: var(--tvfx-focus-shadow);
+}
+
+.BasicUI .appdetailsplaysection_MenuButton.Focusable:focus svg,
+.BasicUI .appdetailsplaysection_MenuButton.gpfocus svg {
+  color: var(--tvpb-focus-fg) !important;
+  fill: var(--tvpb-focus-fg) !important;
+}
+
+.BasicUI .appdetailsplaysection_MenuButton.appdetailsplaysection_FavoriteButton.appdetailsplaysection_Favorited svg path,
+.BasicUI .appdetailsplaysection_MenuButton.Focusable:focus.appdetailsplaysection_Favorited svg path {
+  fill: var(--tvpb-red) !important;
+}
+
+/* ---- Inhaltsbereiche unter der Tab-Leiste ------------------------------- */
+.BasicUI .appdetailssection_AppDetailsSectionContainer.appdetailssection_RightColumnSection {
+  background: var(--tvpb-fill-3);
+}
+
+.BasicUI .appdetailssection_Highlight {
+  background: var(--tvpb-fill-2);
+}
+
+.BasicUI .appactivityday_Event,
+.apppartnereventspage_PartnerEvent,
+.BasicUI .spotlightgameplaysummary_SummaryCarouselContainer,
+.appdetailsachievementssection_AchievementCarouselItem,
+.appdetailsdlcsection_Item,
+.appdetailsdlcsection_Remainder,
+.BasicUI .appdetailscommunityfeed_CommunityItem,
+.appdetailsgameinfopanel_DeckVerifiedInfo,
+.recentlycompleted_RecentlyCompletedItem {
+}
+
+.spotlightgameplaysummary_SummaryScreenshot,
+.spotlightgameplaysummary_SummaryScreenshot > img:first-child,
+.appdetailsscreenshotssection_Thumbnail,
+.appdetailsscreenshotssection_Thumbnail > img:first-child,
+.appactivityday_PartnerEventMediumImage_Image {
+}
+
+.appdetailsdlcsection_Gloss {
+  background: none;
+}
+
+.BasicUI .appdetailsprimarylinkssection_Anchor {
+}
+
+.BasicUI .basicappdetailssectionstyler_DeckVerifiedFeedbackContainer,
+.BasicUI .basicappdetailssectionstyler_DeckVerifiedFeedbackConfirmationContainer {
+  background: var(--tvpb-fill-3);
+}
