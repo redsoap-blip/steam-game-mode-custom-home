@@ -123,9 +123,11 @@ button.gamepaddropdown_DropDownControlButton.DialogButton {
   overflow: hidden;
 }
 
+/* 顶栏当前用户头像：与其他头像统一为 r-s 圆角（原来强制 50% 圆形） */
 .header_CurrentUserAvatar,
-.header_CurrentUserAvatar img {
-  border-radius: 50% !important;
+.header_CurrentUserAvatar img,
+.header_CurrentUserAvatar img.avatar {
+  border-radius: var(--tvrd-r-s) !important;
   overflow: hidden;
 }
 
@@ -396,9 +398,11 @@ img.avatar {
   border-radius: var(--tvrd-r-s) !important;
 }
 
+/* 主菜单当前用户头像：与其他头像统一为 r-s 圆角（原来强制 50% 圆形） */
 .mainmenu_CurrentUserAvatar,
-.mainmenu_CurrentUserAvatar img {
-  border-radius: 50% !important;
+.mainmenu_CurrentUserAvatar img,
+.mainmenu_CurrentUserAvatar img.avatar {
+  border-radius: var(--tvrd-r-s) !important;
   overflow: hidden;
 }
 
