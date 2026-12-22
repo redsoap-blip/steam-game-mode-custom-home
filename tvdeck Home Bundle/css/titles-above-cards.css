@@ -2,9 +2,8 @@
    "Recent Games" heading that becomes redundant once the name sits on the tile. */
 
 :root {
-  /* Extra room between a tile and the title above it. */
-  --titles-above-gap: 12px;
-  /* One stacking level above the focused tile wrapper, which Steam paints on z-index 20. */
+  /* One stacking level above the focused tile wrapper, which Steam paints on z-index 20.
+     The gap between tile and title is the shared --tv-label-gap (tokens.css). */
   --titles-above-z: 21;
 }
 
@@ -20,18 +19,14 @@
   .gamepadhomerecentgames_RecentGamesInnerContainer
   .basicgamecarousel_CarouselGameLabelWrapper {
   position: absolute;
-  bottom: calc(100% + var(--titles-above-gap));
+  bottom: calc(100% + var(--tv-label-gap));
   transform: none;
   width: max-content;
   max-width: min(42vw, 420px);
   z-index: var(--titles-above-z);
 }
 
-/* The label now lives outside the carousel box, so the containers must not clip it. */
-.gamepadhome_RecentSection .gamepadhomerecentgames_RecentGamesContainer,
-.gamepadhome_RecentSection .gamepadhomerecentgames_RecentGamesInnerContainer {
-  overflow: visible !important;
-}
+/* 容器 overflow: visible 已由 recent-games-at-bottom.css 统一提供，这里不再重复。 */
 
 /* Keep the label zone above the card row free: 60px = 52px label min-height +
    4px bottom padding + 4px reserve. The top 14px of the label may be clipped at
@@ -39,5 +34,5 @@
 .gamepadhome_RecentSection.Panel
   .gamepadhomerecentgames_RecentGamesInnerContainer
   .ReactVirtualized__Grid {
-  padding-top: calc(var(--titles-above-gap) + 60px);
+  padding-top: calc(var(--tv-label-gap) + 60px);
 }

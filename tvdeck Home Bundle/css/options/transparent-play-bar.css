@@ -15,7 +15,6 @@
 :root {
   --tvpb-label: #ffffff;
   --tvpb-label-2: rgba(235, 235, 245, 0.62);
-  --tvpb-label-3: rgba(235, 235, 245, 0.34);
   --tvpb-fill: rgba(120, 120, 128, 0.3);
   --tvpb-fill-2: rgba(120, 120, 128, 0.2);
   --tvpb-fill-3: rgba(120, 120, 128, 0.12);
@@ -81,17 +80,14 @@
 /* „Spielen“-Button: bewusst nicht umgestaltet – Steam-Standard bleibt,
    Focus Effect (focus.css) liefert nur Skalierung/Schatten. */
 
-/* Stopp-Button (läuft gerade) */
+/* Stopp-Button (läuft gerade)：焦点缩放/阴影/过渡由 focus.css 统一提供 */
 .appactionbutton_ShutdownAppButton {
   background-color: var(--tvpb-fill) !important;
-  transition: transform var(--tvrd-dur) var(--tvrd-spring), background-color 0.15s ease;
 }
 
 .appactionbutton_ShutdownAppButton.gpfocus {
   background-color: var(--tvpb-focus-bg) !important;
   color: var(--tvpb-focus-fg) !important;
-  transform: scale(1.1);
-  box-shadow: var(--tvfx-focus-shadow);
 }
 
 .appactionbutton_ShutdownAppButton.gpfocus svg {
@@ -106,15 +102,12 @@
 /* ---- Runde Glas-Buttons (Einstellungen, Favorit, Controller, Info) ------ */
 .BasicUI .appdetailsplaysection_MenuButton {
   background-color: var(--tvpb-fill) !important;
-  transition: transform var(--tvrd-dur) var(--tvrd-spring), background-color 0.15s ease;
 }
 
 .BasicUI .appdetailsplaysection_MenuButton.Focusable:focus,
 .BasicUI .appdetailsplaysection_MenuButton.gpfocus {
   background-color: var(--tvpb-focus-bg) !important;
   color: var(--tvpb-focus-fg) !important;
-  transform: scale(1.1);
-  box-shadow: var(--tvfx-focus-shadow);
 }
 
 .BasicUI .appdetailsplaysection_MenuButton.Focusable:focus svg,
@@ -137,29 +130,17 @@
   background: var(--tvpb-fill-2);
 }
 
-.BasicUI .appactivityday_Event,
-.apppartnereventspage_PartnerEvent,
-.BasicUI .spotlightgameplaysummary_SummaryCarouselContainer,
-.appdetailsachievementssection_AchievementCarouselItem,
-.appdetailsdlcsection_Item,
-.appdetailsdlcsection_Remainder,
-.BasicUI .appdetailscommunityfeed_CommunityItem,
-.appdetailsgameinfopanel_DeckVerifiedInfo,
-.recentlycompleted_RecentlyCompletedItem {
-}
+/* 圆角/裁剪统一由 rounded.css 提供（受 Rounded Corners + Corner Size 控制），
+   这里只保留颜色与背景。 */
 
-.spotlightgameplaysummary_SummaryScreenshot,
-.spotlightgameplaysummary_SummaryScreenshot > img:first-child,
-.appdetailsscreenshotssection_Thumbnail,
-.appdetailsscreenshotssection_Thumbnail > img:first-child,
-.appactivityday_PartnerEventMediumImage_Image {
+/* 聚焦展开的成就卡：Steam 原生写死 width: 50%，短文案时右侧大片留白；
+   改为按内容自适应（保留原生 max-width: 50%，长描述仍会换行/截断）。 */
+.appdetailsachievementssection_AchievementCarouselItem.appdetailsachievementssection_Detailed {
+  width: fit-content !important;
 }
 
 .appdetailsdlcsection_Gloss {
   background: none;
-}
-
-.BasicUI .appdetailsprimarylinkssection_Anchor {
 }
 
 .BasicUI .basicappdetailssectionstyler_DeckVerifiedFeedbackContainer,

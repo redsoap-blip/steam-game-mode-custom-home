@@ -90,7 +90,6 @@ button.gamepaddropdown_DropDownControlButton.DialogButton {
    `.BasicUIContextMenu .<hash> { border-radius: 0 }`（特异性 0,2,0）。 */
 .gamepadcontextmenu_contextMenuItem {
   border-radius: var(--tvrd-r-s) !important;
-  margin: 2px 0 !important;
 }
 
 /* --------------------------------------------------------------------------

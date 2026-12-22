@@ -5,6 +5,17 @@
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
+   Kopfzeile: 与 tvdeck shell.css 一致——去掉原生 40px 顶栏的 backdrop blur，
+   改为向下淡出的渐变。否则顶栏的 blur(100px)+半透明黑底会盖住上移后的
+   模态上下文菜单标题（电源/游戏名等）。
+   -------------------------------------------------------------------------- */
+.header_Header::before,
+.header_Header.header_OverrideHeaderBackground.gpfocuswithin::before {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.28) 60%, rgba(0, 0, 0, 0) 100%) !important;
+  backdrop-filter: none !important;
+}
+
+/* --------------------------------------------------------------------------
    Buttons
    -------------------------------------------------------------------------- */
 button.gamepaddialog_Button.DialogButton,
@@ -173,7 +184,7 @@ button.gamepaddialog_Button.DialogButton[disabled].gpfocus {
 
 .appactionbutton_ShutdownAppButton {
   transition: transform var(--tvfx-dur) var(--tvfx-spring),
-    box-shadow var(--tvfx-dur) var(--tvfx-ease);
+    background-color 0.15s ease, box-shadow var(--tvfx-dur) var(--tvfx-ease);
 }
 
 .appactionbutton_ShutdownAppButton.gpfocus {
@@ -183,7 +194,7 @@ button.gamepaddialog_Button.DialogButton[disabled].gpfocus {
 
 .BasicUI .appdetailsplaysection_MenuButton {
   transition: transform var(--tvfx-dur) var(--tvfx-spring),
-    box-shadow var(--tvfx-dur) var(--tvfx-ease);
+    background-color 0.15s ease, box-shadow var(--tvfx-dur) var(--tvfx-ease);
 }
 
 .BasicUI .appdetailsplaysection_MenuButton.Focusable:focus,
@@ -193,22 +204,57 @@ button.gamepaddialog_Button.DialogButton[disabled].gpfocus {
 }
 
 /* --------------------------------------------------------------------------
-   Kontextmenüs: 大底容器（tvdeck 风格玻璃面板包住菜单行；行本身保持 Steam 原生配色）
+   Kontextmenüs: 大底容器（与 QAM / 主菜单的 Steam 原生深蓝底色统一）
+   面板和菜单项常态都用 Steam 侧栏/QAM 的原生底色 rgb(14,20,27)（#0e141b），
+   悬停/聚焦/选中/破坏性项仍由 Steam 原生规则提供高亮色。
    -------------------------------------------------------------------------- */
 .gamepadcontextmenu_contextMenuContents {
-  /* Steam 原生深蓝灰面板色（与菜单行同色，行融合成整块面板，只有悬停/聚焦行显形） */
-  background: rgb(35, 38, 46) !important;
+  background: rgb(14, 20, 27) !important;
   padding: 18px !important;
   box-sizing: border-box !important;
   max-height: 100% !important;
   box-shadow: none !important;
 }
 
+/* 常态行底色跟随面板；不加 !important，让 Steam 原生的
+   :hover / Focused / Selected / active / Destructive 等高特异性规则继续生效。 */
+.gamepadcontextmenu_contextMenuItem {
+  background: rgb(14, 20, 27);
+}
+
 .gamepadcontextmenu_ContextMenuSeparator {
   height: 1px !important;
   min-height: 1px !important;
-  margin: 4px 8px !important;
+  margin: 6px 14px !important;
   background: rgba(255, 255, 255, 0.09) !important;
+}
+
+/* 上下文菜单间距与 tvdeck controls.css 保持一致（标题下边距 / 菜单项内边距 /
+   首末项去边距），电源菜单这类长列表才不会把底部「取消」挤出可视区。 */
+.gamepadcontextmenu_BasicContextMenuHeader {
+  margin-bottom: calc(var(--tv-label-gap) * 1.5);
+}
+
+.gamepadcontextmenu_contextMenuItem,
+.gamepadcontextmenu_contextMenuItem:is(.Stream, .Connect, .PlayMusic, .Resume, .BorrowApp,
+  .Download, .Update, .PreLoad, .Install, .Stop) {
+  padding: 12px 18px !important;
+}
+
+.gamepadcontextmenu_contextMenuContents > :first-child {
+  margin-top: 0 !important;
+}
+
+.gamepadcontextmenu_contextMenuContents > :last-child {
+  margin-bottom: 0 !important;
+}
+
+/* 电源等模态上下文菜单：tvdeck 的 18px 面板内边距 + 18px 标题下边距使 10 项菜单
+   总高约 563px，超过 header(40px) 与 footer(42px) 之间的 541px 可用高度；
+   容器垂直居中时上下各溢出约 11px。把这类模态的顶部起点上移 40px（落到 0），
+   内容整体上移约 20px，底部收进 footer 上方并留出约 9px 余量。 */
+.gamepaddialog_ModalPosition:has(> .gamepadcontextmenu_BasicContextMenuModal) {
+  top: max(0px, calc(var(--basicui-header-height, 0px) - 40px));
 }
 
 /* --------------------------------------------------------------------------

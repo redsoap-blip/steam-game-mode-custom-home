@@ -2,9 +2,8 @@
    bottom of the home screen. */
 
 :root {
-  /* Extra room between a card and the label zone below it. */
-  --recent-bottom-gap: 12px;
-  /* Original top padding of the section artwork, used by the offset below. */
+  /* Original top padding of the section artwork, used by the offset below.
+     The gap between card and label zone is the shared --tv-label-gap (tokens.css). */
   --recent-bottom-art-pad: clamp(54px, 24vh, 210px);
 }
 
@@ -17,9 +16,9 @@
   z-index: 5;
   pointer-events: none;
   overflow: visible;
-  /* Room for the label zone pushed down by --recent-bottom-gap, otherwise the
+  /* Room for the label zone pushed down by --tv-label-gap, otherwise the
      second line (playtime) falls out of the viewport. */
-  padding-bottom: calc(var(--recent-bottom-gap) + 8px);
+  padding-bottom: calc(var(--tv-label-gap) + 8px);
   box-sizing: border-box;
 }
 
@@ -60,7 +59,7 @@
       so it starts at y=0 of the viewport. */
 .gamepadhome_RecentSection .gamepadhomerecentgames_RecentGamesBackgroundContainer {
   height: calc(100% + var(--recent-bottom-art-pad));
-  transform: translateY(calc(100% - 100vh - var(--recent-bottom-art-pad) + var(--recent-bottom-gap) + 8px));
+  transform: translateY(calc(100% - 100vh - var(--recent-bottom-art-pad) + var(--tv-label-gap) + 8px));
 }
 
 /* 7) Steam renders every shelf below the hero (the "Recently Updated" row and
