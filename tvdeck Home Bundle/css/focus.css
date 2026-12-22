@@ -137,6 +137,24 @@ button.gamepaddialog_Button.DialogButton[disabled].gpfocus {
 /* --------------------------------------------------------------------------
    Kopfzeile
    -------------------------------------------------------------------------- */
+/* 头像项去掉 Steam 原生给头像外壳预留的 margin-right:10px：
+   否则悬停/聚焦胶囊是 32 + 20 + 10 = 62px，右侧多出 10px，头像偏左；
+   收掉后胶囊 = 32 + 左右 padding 各 10 = 52px，左右对称（与 tvdeck shell.css 一致）。 */
+.header_CurrentUserAvatar {
+  margin-right: 0;
+}
+
+/* 佩戴头像框时，头像图片是方角，胶囊圆角不能太激进：
+   高度 40px、圆角上限 6px；左右 padding 左 7px、右 9px（胶囊 32+7+9=48px）。
+   在线状态蓝条 3px 只比粉色框可见右缘多出约 1px，所以右侧多留 2px 补偿，
+   视觉左右留白约 4.7px / 6px；右边距 5px 避免贴屏幕右缘在聚焦放大时被裁切。
+   无框头像仍保持原生 52px 胶囊。 */
+.header_HeaderItem:has(.avatarFrame) {
+  padding: 0 9px 0 7px !important;
+  margin-right: 5px;
+  border-radius: min(var(--tvrd-r-s), 6px) !important;
+}
+
 .header_HeaderItem {
   transition: transform var(--tvfx-dur) var(--tvfx-spring),
     box-shadow var(--tvfx-dur) var(--tvfx-ease) !important;
