@@ -38,3 +38,16 @@
     from {height: var(--CGV-top-panel-height);}
     to {height: var(--CGV-play-anim-height);}
 }
+
+/* CSS Loader plugin UI: keep first/last slider notch labels inside the panel
+   (Decky SliderField centers labels under the end notches, so long names clip). */
+.CSSLoader_ThemeListContainer [role="slider"] > div:last-child > div:first-child > div:last-child {
+    align-self: flex-start;
+    text-align: left;
+}
+
+.CSSLoader_ThemeListContainer [role="slider"] > div:last-child > div:last-child > div:last-child {
+    align-self: flex-end;
+    text-align: center;
+    margin-right: -10px;
+}

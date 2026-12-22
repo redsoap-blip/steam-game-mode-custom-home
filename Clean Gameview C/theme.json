@@ -1,11 +1,12 @@
 {
   "name": "Clean Gameview C",
   "author": "Honchane",
-  "version": "1.7.2",
+  "version": "1.7.3",
   "manifest_version": 9,
   "inject": {
     "shared.css": [
-      "SP"
+      "SP",
+      "QAM"
     ]
   },
   "patches": {
