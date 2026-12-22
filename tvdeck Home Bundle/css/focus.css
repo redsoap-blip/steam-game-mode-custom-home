@@ -170,6 +170,9 @@ button.gamepaddialog_Button.DialogButton[disabled].gpfocus {
    Einstellungen: linke Kategorien
    -------------------------------------------------------------------------- */
 .gamepadpagedsettings_PagedSettingsDialog_PageListItem {
+  /* 与 tvdeck settings.css 一致：左右留 12px 边距，圆角胶囊才不会贴着屏幕左缘被切掉 */
+  margin: 2px 12px;
+  padding: 10px 14px;
   transform-origin: 50% 50%;
   animation: none;
   transition: transform var(--tvfx-dur) var(--tvfx-spring),

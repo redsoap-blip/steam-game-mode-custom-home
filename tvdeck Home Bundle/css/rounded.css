@@ -48,6 +48,25 @@ button.gamepaddropdown_DropDownControlButton.DialogButton {
   border-radius: var(--tvrd-r-s) !important;
 }
 
+/* 设置页“减少以下游戏的新闻显示量”这类连续列表：每行是独立的
+   gamepaddialog_Field 且紧贴无间隙，逐行套 r-s 会在行与行之间露出圆角缺口。
+   改成整组只圆最外圈：首行上圆角、末行下圆角、中间方角。 */
+.homesettings_AppPriorityList > div > .gamepaddialog_Field {
+  border-radius: 0 !important;
+}
+
+.homesettings_AppPriorityList > div:first-child > .gamepaddialog_Field {
+  border-radius: var(--tvrd-r-s) var(--tvrd-r-s) 0 0 !important;
+}
+
+.homesettings_AppPriorityList > div:last-child > .gamepaddialog_Field {
+  border-radius: 0 0 var(--tvrd-r-s) var(--tvrd-r-s) !important;
+}
+
+.homesettings_AppPriorityList > div:only-child > .gamepaddialog_Field {
+  border-radius: var(--tvrd-r-s) !important;
+}
+
 .gamepaddialog_BasicTextInput,
 .BasicUI .gamepaddialog_BasicTextInput {
   border-radius: var(--tvrd-r-s) !important;
@@ -337,6 +356,12 @@ img.avatar {
 .appactivityday_AppActivityDay img.avatar,
 .appactivityday_EventActorAvatar img.avatar {
   border-radius: var(--tvrd-r-s) !important;
+}
+
+/* 设置 → 家庭 → 家庭成员：72px 大头像与好友悬浮弹窗大头像同比例，用 r-m 圆角，
+   和主题其它大头像一致；右侧在线状态竖条保持 Steam 原样 */
+.familysharedcomponents_FamilyMemberRow img.avatar {
+  border-radius: var(--tvrd-r-m) !important;
 }
 
 /* QAM 好友悬浮资料弹窗：面板圆角交给 bundle 圆角体系（已有 overflow:hidden 裁剪内部渐变层） */
