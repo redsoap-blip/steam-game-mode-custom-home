@@ -392,10 +392,40 @@ button.gamepaddialog_Button.DialogButton[disabled].gpfocus {
     box-shadow var(--tvfx-dur) var(--tvfx-ease) !important;
 }
 
+/* 与 tvdeck 一致：隐藏原生蓝色激活条，激活项用淡玻璃底 + 白色加粗文字 */
+.mainmenu_Menu [role="menuitem"] > div[style*="50%"] {
+  display: none !important;
+}
+
+.mainmenu_Menu [role="menuitem"]:is(.mainmenu_Active, :has(> div[style*="50%"])) {
+  background: rgba(255, 255, 255, 0.14) !important;
+}
+
+.mainmenu_Menu [role="menuitem"]:is(.mainmenu_Active, :has(> div[style*="50%"])) > * {
+  color: #ffffff !important;
+  font-weight: 600;
+}
+
+/* 聚焦：白色胶囊 + 深色图标/文字（否则白色图标会消失在白底里） */
 .mainmenu_Menu [role="menuitem"].gpfocus,
 .mainmenu_Menu [role="menuitem"]:focus {
+  background: #ffffff !important;
   transform: scale(var(--tvfx-focus-scale)) !important;
   box-shadow: var(--tvfx-focus-shadow);
+}
+
+.mainmenu_Menu [role="menuitem"].gpfocus > *,
+.mainmenu_Menu [role="menuitem"]:focus > * {
+  color: #1c1c1e !important;
+  font-weight: 600;
+}
+
+.mainmenu_Menu [role="menuitem"] div:has(> img) {
+  background: transparent !important;
+}
+
+.mainmenu_Menu [role="menuitem"] img {
+  border-radius: 7px;
 }
 
 /* Im Spiel: Navigationsspalte */
@@ -405,17 +435,39 @@ button.gamepaddialog_Button.DialogButton[disabled].gpfocus {
   transform-origin: 50% 50%;
   transition: transform var(--tvfx-dur) var(--tvfx-spring),
     box-shadow var(--tvfx-dur) var(--tvfx-ease);
+  color: rgba(235, 235, 245, 0.62) !important;
+  font-weight: 500;
+  mix-blend-mode: normal !important;
+}
+
+._xfZ18oWU_NavigationMenuItem._xfZ18oWU_Active {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+  font-weight: 600;
 }
 
 ._xfZ18oWU_NavigationMenuItem.gpfocus,
 ._xfZ18oWU_NavigationMenuItem:hover {
+  background: #ffffff !important;
+  color: #1c1c1e !important;
   transform: scale(var(--tvfx-focus-scale)) !important;
   box-shadow: var(--tvfx-focus-shadow);
+  font-weight: 600;
+}
+
+._xfZ18oWU_NavigationMenuItem ._xfZ18oWU_ActiveDot {
+  display: none;
 }
 
 ._xfZ18oWU_NavigationMenuItem._xfZ18oWU_SwitchAppsTitle {
+  background: transparent !important;
+  color: rgba(235, 235, 245, 0.62) !important;
   box-shadow: none;
   transform: none !important;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 /* --------------------------------------------------------------------------
@@ -430,10 +482,37 @@ button.gamepaddialog_Button.DialogButton[disabled].gpfocus {
   transition: transform var(--tvfx-dur) var(--tvfx-spring) !important;
 }
 
+/* 与 tvdeck 一致：QAM 左侧图标栏选中项用淡玻璃底，聚焦项白底 + 深色图标
+   （否则白色图标会在白底上消失） */
+.quickaccessmenu_Tab.quickaccessmenu_Selected {
+  background-color: rgba(255, 255, 255, 0.16) !important;
+  color: #ffffff !important;
+}
+
 .quickaccessmenu_Tab.gpfocus,
 .gpfocus .quickaccessmenu_Tab,
 .quickaccessmenu_Tab.quickaccessmenu_Selected.gpfocus {
+  background-color: #ffffff !important;
+  color: #1c1c1e !important;
   transform: scale(var(--tvfx-focus-scale));
+}
+
+.quickaccessmenu_KeyboardButton.gpfocus {
+  background: #ffffff !important;
+  color: #1c1c1e !important;
+  animation: none !important;
+}
+
+.quickaccessmenu_KeyboardButton.gpfocus svg path {
+  fill: #1c1c1e !important;
+}
+
+.soundtrackcontrols_IconButton.gpfocus {
+  background: #ffffff !important;
+}
+
+.soundtrackcontrols_IconButton.gpfocus svg path {
+  fill: #1c1c1e !important;
 }
 
 /* --------------------------------------------------------------------------
