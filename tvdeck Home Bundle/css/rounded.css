@@ -423,6 +423,11 @@ img.avatar {
   border-radius: var(--tvrd-r-m) !important;
 }
 
+/* 收起态普通项铺满窄条、不需要圆角；只有激活的图标块保留 r-s */
+.mainmenu_Menu.mainmenu_Collapsed [role="menuitem"] {
+  border-radius: 0 !important;
+}
+
 .mainmenu_Menu.mainmenu_Collapsed > div > [role="menuitem"].mainmenu_Active {
   border-radius: var(--tvrd-r-s) !important;
 }

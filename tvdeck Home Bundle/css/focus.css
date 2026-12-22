@@ -385,14 +385,55 @@ button.gamepaddialog_Button.DialogButton[disabled].gpfocus {
 }
 
 /* --------------------------------------------------------------------------
-   Hauptmenü (Steam-Taste)
+   Hauptmenü (Steam-Taste) – 与 tvdeck mainmenu.css 对齐：
+   主菜单 / 游戏内导航列 / App 列各自是浮动面板，四周留 10px 间距，
+   圆角由 rounded.css 的 --tvrd-r-xl 提供；没有间距时圆角会贴屏幕边被切、
+   或两个面板的圆角互相顶住露出背景缺口。
    -------------------------------------------------------------------------- */
+.mainmenu_ViewPlaceholder {
+  width: var(--main-menu-ingame-width, 240px);
+}
+
+.mainmenu_Menu {
+  width: calc(var(--main-menu-ingame-width, 240px) - 20px);
+  margin-left: 10px;
+  padding: 10px 0;
+  box-sizing: border-box;
+  background: var(--tv-glass-sheen), var(--tv-glass-solid) !important;
+  box-shadow: var(--tv-panel-shadow-mainmenu), var(--tv-glass-edge);
+}
+
+/* Steams Schatten-Leiste unten ausblenden */
+.mainmenu_Menu > .mainmenu_FooterBoxShadow {
+  display: none !important;
+}
+
+/* 行容器（ItemOuter）：透明、不裁剪，让聚焦项的圆角与阴影完整显示 */
+.mainmenu_Menu > div:has(> [role="menuitem"]) {
+  width: 100% !important;
+  background: transparent !important;
+  border: none !important;
+  overflow: visible !important;
+}
+
+.mainmenu_Menu > div:has(> [role="menuitem"])::after {
+  display: none !important;
+}
+
 .mainmenu_Menu [role="menuitem"] {
+  width: calc(100% - 20px) !important;
+  margin: 2px 10px;
+  padding: 0 14px !important;
+  height: auto !important;
+  min-height: 46px !important;
+  max-height: none !important;
+  box-sizing: border-box;
+  background: transparent !important;
   transform: none !important;
   transform-origin: 50% 50% !important;
   animation: none !important;
   transition: transform var(--tvfx-dur) var(--tvfx-spring),
-    box-shadow var(--tvfx-dur) var(--tvfx-ease) !important;
+    background-color 0.15s ease, box-shadow var(--tvfx-dur) var(--tvfx-ease) !important;
 }
 
 /* 与 tvdeck 一致：隐藏原生蓝色激活条，激活项用淡玻璃底 + 白色加粗文字 */
@@ -431,8 +472,69 @@ button.gamepaddialog_Button.DialogButton[disabled].gpfocus {
   border-radius: 7px;
 }
 
-/* Im Spiel: Navigationsspalte */
+/* 运行中游戏下方的分隔线：去掉 Steam 原生的渐变光带，改成 1px 细线。
+   原生带 width:90% 且左右 margin:auto，只改 margin 会变成左空 24px、
+   右侧溢出贴边（左边缺右边满）；这里把宽度改成 100% - 48px 保持左右对称 */
+.mainmenu_RunnningAppSeparator {
+  width: calc(100% - 48px) !important;
+  height: 1px !important;
+  margin: 8px 24px !important;
+  background: rgba(255, 255, 255, 0.09) !important;
+  border: none;
+}
+
+/* 收起态：行铺满窄条，激活项收成 34px 图标块（否则高亮背景铺满整行被面板裁切） */
+.mainmenu_Menu.mainmenu_Collapsed [role="menuitem"] {
+  width: 100% !important;
+  margin: 2px 0;
+  padding: 0 0 0 24px !important;
+}
+
+.mainmenu_Menu:not(.mainmenu_VR) > div:has(> [role="menuitem"].mainmenu_Active) {
+  justify-content: flex-start !important;
+}
+
+.mainmenu_Menu.mainmenu_Collapsed:not(.mainmenu_VR)
+  > div > [role="menuitem"].mainmenu_Active {
+  width: 34px !important;
+  height: auto !important;
+  min-height: 34px !important;
+  max-height: none !important;
+  margin: 8px 0 8px 19px !important;
+  padding: 0 5px !important;
+  justify-content: flex-start !important;
+}
+
+/* 激活项在展开/收起时宽度与内边距过渡，和 Steam 的行滑动同步 */
+.mainmenu_Menu > div > [role="menuitem"].mainmenu_Active {
+  transition: transform var(--tvfx-dur) var(--tvfx-spring), background-color 0.15s ease,
+    box-shadow var(--tvfx-dur) var(--tvfx-ease), width 0.32s ease-in-out,
+    min-height 0.32s ease-in-out, margin 0.32s ease-in-out, padding 0.32s ease-in-out,
+    border-radius 0.32s ease-in-out !important;
+}
+
+/* Im Spiel: Navigationsspalte + App-Spalte als eigene Glas-Panels */
+._xfZ18oWU_ScrollMask {
+  background-color: transparent !important;
+}
+
+._xfZ18oWU_NavigationColumn {
+  /* Steams Rand per border-image ignoriert abgerundete Ecken */
+  border: none;
+  border-image: none;
+  max-width: 100%;
+  background: var(--tv-glass-sheen), var(--tv-glass-solid);
+  margin: 0 0 0 10px;
+  padding: 8px 0;
+  box-shadow: var(--tv-panel-shadow), var(--tv-glass-edge);
+}
+
+._xfZ18oWU_NavigationColumn::before {
+  display: none;
+}
+
 ._xfZ18oWU_NavigationMenuItem {
+  margin: 2px 10px;
   animation: none !important;
   transform: none !important;
   transform-origin: 50% 50%;
@@ -471,6 +573,13 @@ button.gamepaddialog_Button.DialogButton[disabled].gpfocus {
   letter-spacing: 0;
   font-size: 13px;
   font-weight: 600;
+}
+
+._xfZ18oWU_AppColumn,
+._xfZ18oWU_AppColumn._xfZ18oWU_FocusedColumn {
+  background: var(--tv-glass-sheen), var(--tv-glass-solid) !important;
+  margin: 0 10px;
+  box-shadow: var(--tv-panel-shadow), var(--tv-glass-edge);
 }
 
 /* --------------------------------------------------------------------------
