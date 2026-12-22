@@ -122,12 +122,21 @@ button.gamepaddropdown_DropDownControlButton.DialogButton {
   overflow: hidden;
 }
 
-/* 顶栏当前用户头像：与其他头像统一为 r-s 圆角（原来强制 50% 圆形） */
-.header_CurrentUserAvatar,
-.header_CurrentUserAvatar img,
+/* 顶栏当前用户头像：只给头像图片加 r-s 圆角（原来强制 50% 圆形）。
+   不要给外层容器加 overflow:hidden —— 会裁掉超出 32px 头像盒子的 Steam 头像框 avatarFrame。 */
+/* 只命中头像图片本身（img.avatar），不要用 `img` 泛匹配：
+   头像框图片（avatarFrame 内的 img）也是容器里的 img，给它加圆角会把框的边角裁掉。 */
 .header_CurrentUserAvatar img.avatar {
   border-radius: var(--tvrd-r-s) !important;
-  overflow: hidden;
+}
+
+/* 佩戴 Steam 头像框时，头像图片保持方角贴合头像框内沿；
+   否则圆角会在方框四角露出黑角（未佩戴头像框的头像仍保持 r-s 圆角）。
+   覆盖两种框结构：通用 avatarFrame 容器，以及好友悬浮资料弹窗里
+   直接作为 avatarHolder 子元素的 miniprofile_Frame 图片。 */
+.avatarHolder:has(.avatarFrame) img.avatar,
+.avatarHolder:has(.miniprofile_Frame) img.avatar {
+  border-radius: 0 !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -397,12 +406,9 @@ img.avatar {
   border-radius: var(--tvrd-r-s) !important;
 }
 
-/* 主菜单当前用户头像：与其他头像统一为 r-s 圆角（原来强制 50% 圆形） */
-.mainmenu_CurrentUserAvatar,
-.mainmenu_CurrentUserAvatar img,
+/* 主菜单当前用户头像：只给头像图片加 r-s 圆角（原来强制 50% 圆形），保留头像框 */
 .mainmenu_CurrentUserAvatar img.avatar {
   border-radius: var(--tvrd-r-s) !important;
-  overflow: hidden;
 }
 
 ._xfZ18oWU_NavigationColumn {
