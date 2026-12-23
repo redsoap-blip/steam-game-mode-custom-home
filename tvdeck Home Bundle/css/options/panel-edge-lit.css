@@ -1,0 +1,29 @@
+/* ==========================================================================
+   Main/QAM Panel Style · Edge-lit Glass（实色渐变 + 强高光棱线）
+   不透明但带纵向渐变（上亮下深），顶部 1px 高光棱线 + 内描边更明显，
+   QAM 边缘高光同步加强；适合不喜欢半透明但想要玻璃质感的场景。
+   ========================================================================== */
+
+.mainmenu_Menu,
+.quickaccessmenu_QuickAccessMenu,
+._xfZ18oWU_NavigationColumn,
+._xfZ18oWU_AppColumn,
+._xfZ18oWU_AppColumn._xfZ18oWU_FocusedColumn {
+  background: linear-gradient(180deg, rgb(30, 32, 38) 0%, rgb(17, 20, 26) 100%) !important;
+}
+
+.mainmenu_Menu {
+  box-shadow: var(--tv-panel-shadow-mainmenu), inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1) !important;
+}
+
+._xfZ18oWU_NavigationColumn,
+._xfZ18oWU_AppColumn,
+._xfZ18oWU_AppColumn._xfZ18oWU_FocusedColumn {
+  box-shadow: var(--tv-panel-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1) !important;
+}
+
+.quickaccessmenu_QuickAccessMenu::after {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 0 0 1px rgba(255, 255, 255, 0.1) !important;
+}

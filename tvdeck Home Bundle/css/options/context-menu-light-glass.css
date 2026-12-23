@@ -1,0 +1,10 @@
+/* ==========================================================================
+   Context Menu Style · Light Glass（方案 B）
+   保留 bundle 深色基调：深蓝黑半透明面板 + 较轻背景模糊 + 1px 白色内描边。
+   ========================================================================== */
+
+.BasicUI .gamepadcontextmenu_contextMenuContents {
+  background: rgba(14, 20, 27, 0.78) !important;
+  backdrop-filter: blur(20px) saturate(160%) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12) !important;
+}

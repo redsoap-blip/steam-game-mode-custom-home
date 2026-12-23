@@ -259,6 +259,25 @@ button.gamepaddropdown_DropDownControlButton.DialogButton {
   border-radius: var(--tvrd-r-s) !important;
 }
 
+/* 游戏内叠加截图列表（最近截图/截图行）：容器、聚焦描边与内部图片统一圆角 */
+._wEPhzApt_ListItemAndGlowContainer,
+._wEPhzApt_ListItem,
+._wEPhzApt_Clip,
+._wEPhzApt_BackgroundImageGlow,
+.libraryassetimage_Container,
+.libraryassetimage_Image,
+.libraryassetimage_LandscapeImage,
+.libraryassetimage_GreyBackground {
+  border-radius: var(--tvrd-r-m) !important;
+}
+
+._wEPhzApt_ListItemAndGlowContainer,
+._wEPhzApt_ListItem,
+._wEPhzApt_Clip,
+.libraryassetimage_Container {
+  overflow: hidden !important;
+}
+
 /* 游戏信息页：SteamOS / Deck Verified 兼容性区块的「详情」按钮 */
 .appdetailsgameinfopanel_Details {
   border-radius: var(--tvrd-r-s) !important;
@@ -382,7 +401,22 @@ img.avatar {
    所以用 clip-path 把可见窗口范围裁成圆角，而不是给元素本身加 border-radius。
    -------------------------------------------------------------------------- */
 .quickaccessmenu_QuickAccessMenu {
-  clip-path: inset(0 calc(100% - min(100vw, 100%)) 0 0 round var(--tvrd-r-xl));
+  clip-path: inset(0 calc(100% - min(100vw, 100%) + var(--tv-qam-inset)) 0 var(--tv-qam-inset)
+    round var(--tvrd-r-xl));
+}
+
+/* QAM 可见面板边缘的玻璃高光描边 */
+.quickaccessmenu_QuickAccessMenu::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--tv-qam-inset);
+  width: calc(min(100vw, 100%) - 2 * var(--tv-qam-inset));
+  border-radius: var(--tvrd-r-xl);
+  box-shadow: var(--tv-glass-edge);
+  pointer-events: none;
+  z-index: 50;
 }
 
 .quickaccessmenu_Tab {

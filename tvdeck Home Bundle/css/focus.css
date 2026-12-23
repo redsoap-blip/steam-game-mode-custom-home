@@ -224,6 +224,12 @@ button.gamepaddialog_Button.DialogButton[disabled].gpfocus {
   box-shadow: var(--tvfx-focus-shadow);
 }
 
+/* 呼出菜单时整个背景压暗 + 模糊（只改遮罩层，不动菜单面板/菜单项本身） */
+.gamepadui_GamepadDialogOverlay .ModalOverlayBackground {
+  background: rgba(0, 0, 0, 0.52) !important;
+  backdrop-filter: blur(26px) saturate(140%) !important;
+}
+
 /* --------------------------------------------------------------------------
    Kontextmenüs: 大底容器（与 QAM / 主菜单的 Steam 原生深蓝底色统一）
    面板和菜单项常态都用 Steam 侧栏/QAM 的原生底色 rgb(14,20,27)（#0e141b），
@@ -235,12 +241,31 @@ button.gamepaddialog_Button.DialogButton[disabled].gpfocus {
   box-sizing: border-box !important;
   max-height: 100% !important;
   box-shadow: none !important;
+  /* 原生 filter: drop-shadow 会在圆角四角画出奇怪的硬边阴影，改为独立图层 */
+  filter: none;
 }
 
-/* 常态行底色跟随面板；不加 !important，让 Steam 原生的
+/* 外阴影放到独立图层（与面板同圆角），圆角外不再被 Chromium 栅格成硬边 */
+.gamepadcontextmenu_BasicContextMenuContainer {
+  position: relative;
+  overflow: visible;
+  isolation: isolate;
+}
+
+.gamepadcontextmenu_BasicContextMenuContainer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--tvrd-r-xl);
+  box-shadow: var(--tv-panel-shadow);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* 常态行透明，让面板玻璃底色透出；不加 !important，Steam 原生的
    :hover / Focused / Selected / active / Destructive 等高特异性规则继续生效。 */
 .gamepadcontextmenu_contextMenuItem {
-  background: rgb(14, 20, 27);
+  background: transparent;
 }
 
 .gamepadcontextmenu_ContextMenuSeparator {
@@ -399,7 +424,6 @@ button.gamepaddialog_Button.DialogButton[disabled].gpfocus {
   margin-left: 10px;
   padding: 10px 0;
   box-sizing: border-box;
-  background: var(--tv-glass-sheen), var(--tv-glass-solid) !important;
   box-shadow: var(--tv-panel-shadow-mainmenu), var(--tv-glass-edge);
 }
 
@@ -547,7 +571,6 @@ button.gamepaddialog_Button.DialogButton[disabled].gpfocus {
   border: none;
   border-image: none;
   max-width: 100%;
-  background: var(--tv-glass-sheen), var(--tv-glass-solid);
   margin: 0 0 0 10px;
   padding: 8px 0;
   box-shadow: var(--tv-panel-shadow), var(--tv-glass-edge);
@@ -601,7 +624,6 @@ button.gamepaddialog_Button.DialogButton[disabled].gpfocus {
 
 ._xfZ18oWU_AppColumn,
 ._xfZ18oWU_AppColumn._xfZ18oWU_FocusedColumn {
-  background: var(--tv-glass-sheen), var(--tv-glass-solid) !important;
   margin: 0 10px;
   box-shadow: var(--tv-panel-shadow), var(--tv-glass-edge);
 }
@@ -611,11 +633,102 @@ button.gamepaddialog_Button.DialogButton[disabled].gpfocus {
    -------------------------------------------------------------------------- */
 .quickaccessmenu_QuickAccessMenu {
   --tvfx-row-scale: 1;
+  position: relative;
+  /* 8px 内缩由布局产生（上下），左右仍由 rounded.css 的 clip-path 裁出圆角 */
+  height: calc(100% - 2 * var(--tv-qam-inset));
+  margin: var(--tv-qam-inset) 0;
+}
+
+/* 内缩面板后，头部/底部/图标栏装饰不再铺满原生底色 */
+.header_Header.header_InQuickAccess {
+  background: transparent !important;
+}
+
+.footer_BasicFooter.footer_QuickAccessFooter {
+  background: transparent !important;
+}
+
+.quickaccessmenu_Tabs::after {
+  background: transparent;
 }
 
 .quickaccessmenu_Tab {
+  box-sizing: border-box;
+  padding: 7px 4px 7px 12px;
+  background-clip: content-box !important;
   animation: none !important;
-  transition: transform var(--tvfx-dur) var(--tvfx-spring) !important;
+  transition: transform var(--tvfx-dur) var(--tvfx-spring), background-color 0.12s ease,
+    color 0.12s ease !important;
+}
+
+.quickaccessmenu_KeyboardButton {
+  border: none !important;
+  margin-left: 4px;
+}
+
+.quickaccessmenu_PanelOuterNav {
+  padding-top: 20px;
+}
+
+/* QAM 标题：大号加粗、正常大小写（对齐 tvdeck 排版） */
+.quickaccessmenu_Title,
+.remoteplay_QuickAccessTitle {
+  text-transform: none;
+  letter-spacing: -0.015em;
+  font-size: 21px;
+  font-weight: 700;
+  padding-left: 16px;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Decky 标签页（999）：标题固定、列表在其下独立滚动 */
+#quickaccess_content_999 > div:has(> .quickaccessmenu_Title) {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+#quickaccess_content_999 > div:has(> .quickaccessmenu_Title) > .quickaccessmenu_Title[style*="position: sticky"] {
+  position: relative !important;
+  flex: 0 0 auto;
+}
+#quickaccess_content_999 > div:has(> .quickaccessmenu_Title) > .quickaccessmenu_Title[style*="position: sticky"] + div {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto !important;
+  overflow-y: auto;
+}
+
+.quickaccesscontrols_PanelSectionTitle {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.quickaccesscontrols_Label {
+  font-size: 13px;
+}
+
+.quickaccesscontrols_BatteryPercentageLabel {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.quickaccesscontrols_LowBattery {
+  margin: 0 12px;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 12px;
+}
+
+/* QAM 好友页：各层不再铺原生底色，透出内缩面板 */
+.GamepadMode.friendlist,
+.GamepadMode.friendlist.gpfocuswithin,
+.GamepadMode.friendlist .FriendsListSteamDeckTopSection,
+.GamepadMode.friendlist .FriendsListSteamDeckTabs {
+  background: transparent !important;
 }
 
 /* 与 tvdeck 一致：QAM 左侧图标栏选中项用淡玻璃底，聚焦项白底 + 深色图标

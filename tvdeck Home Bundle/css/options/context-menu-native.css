@@ -1,0 +1,11 @@
+/* ==========================================================================
+   Context Menu Style · Steam Native（方案 C）
+   呼出菜单面板使用 Steam 原生深灰蓝底色，不透明、无面板模糊；
+   全屏背景模糊与四角阴影修复仍由 focus.css 提供。
+   ========================================================================== */
+
+.BasicUI .gamepadcontextmenu_contextMenuContents {
+  background: rgb(35, 38, 46) !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}

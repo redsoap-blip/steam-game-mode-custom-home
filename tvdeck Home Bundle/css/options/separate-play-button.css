@@ -1,0 +1,40 @@
+/* ==========================================================================
+   Separate Play Button（可选，默认 Yes）
+   把游戏详情页「开始游戏」胶囊右侧的下拉箭头拆成独立按钮：
+   只改布局/几何与聚焦动效，颜色完全沿用 Steam 原生
+   （未聚焦半透明玻璃底、聚焦分段高亮，不套用 tvdeck 的配色）。
+   ========================================================================== */
+
+/* 外层只做布局：透明、不裁剪，两段之间留 12px 间距；
+   取消 focus.css 给外层加的整组缩放与阴影（改到聚焦的子按钮上）。 */
+.BasicUI .basicappdetailssectionstyler_AppActionButton {
+  gap: 12px;
+  border-radius: 0 !important;
+  background: transparent !important;
+  overflow: visible !important;
+  transform: none !important;
+  box-shadow: none !important;
+  transition: none !important;
+}
+
+/* 两个子按钮各自是独立胶囊；常态底色沿用 Steam 原生胶囊的玻璃底
+   （rgba(220,222,223,.17)）。颜色不加 !important，聚焦/悬停/禁用
+   仍由 Steam 原生规则接管。 */
+.BasicUI .basicappdetailssectionstyler_AppActionButton .appactionbutton_ButtonChild {
+  border-radius: var(--tvrd-r-pill) !important;
+  overflow: hidden;
+  background-color: rgba(220, 222, 223, 0.17);
+  transition: transform var(--tvfx-dur) var(--tvfx-spring),
+    box-shadow var(--tvfx-dur) var(--tvfx-ease), background-color 0.15s ease !important;
+}
+
+.BasicUI .appactionbutton_ButtonChild.Focusable:focus,
+.BasicUI .appactionbutton_ButtonChild.gpfocus {
+  transform: scale(var(--tvfx-focus-scale)) !important;
+  box-shadow: var(--tvfx-focus-shadow) !important;
+}
+
+/* 下拉箭头：沿用 Steam 原生 24×48 窄条尺寸，只补圆角（--tvrd-r-s） */
+.BasicUI .appactionbutton_ButtonChild.appactionbutton_StreamingSelector {
+  border-radius: var(--tvrd-r-s) !important;
+}

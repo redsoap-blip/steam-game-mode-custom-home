@@ -1,0 +1,14 @@
+/* ==========================================================================
+   Main/QAM Panel Style · Frosted Glass（tvOS 磨砂灰玻璃）
+   半透明中性灰玻璃底 rgba(52,52,58,.62) + 背景模糊（窗口支持时生效）；
+   主菜单/导航列保留原有面板阴影与玻璃内描边，QAM 保留 ::after 高光边。
+   ========================================================================== */
+
+.mainmenu_Menu,
+.quickaccessmenu_QuickAccessMenu,
+._xfZ18oWU_NavigationColumn,
+._xfZ18oWU_AppColumn,
+._xfZ18oWU_AppColumn._xfZ18oWU_FocusedColumn {
+  background: rgba(52, 52, 58, 0.62) !important;
+  backdrop-filter: blur(34px) saturate(185%) !important;
+}
