@@ -436,6 +436,30 @@ button.gamepaddialog_Button.DialogButton[disabled].gpfocus {
     background-color 0.15s ease, box-shadow var(--tvfx-dur) var(--tvfx-ease) !important;
 }
 
+/* 标签：在容器内收缩，超长时省略号截断（与 tvdeck mainmenu.css 对齐）。
+   max-width:100% + min-width:0 让 Flex 子项可以缩小；否则 white-space:nowrap
+   会继续溢出到面板右缘外，被 .mainmenu_Menu 的 overflow:clip 直接切掉。 */
+.mainmenu_Menu [role="menuitem"] > :last-child {
+  font-size: 17px !important;
+  font-weight: 500;
+  letter-spacing: -0.01em !important;
+  margin-left: 14px !important;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 再用语义类兜底，覆盖“当前运行游戏”那一行（label 不一定是最后一个子节点） */
+.mainmenu_ItemLabel {
+  min-width: 0;
+  max-width: 100% !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* 与 tvdeck 一致：隐藏原生蓝色激活条，激活项用淡玻璃底 + 白色加粗文字 */
 .mainmenu_Menu [role="menuitem"] > div[style*="50%"] {
   display: none !important;
