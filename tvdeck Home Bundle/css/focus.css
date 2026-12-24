@@ -307,6 +307,8 @@ button.gamepaddialog_Button.DialogButton[disabled].gpfocus {
    Spiele-Kacheln: Skalierung, Parallax, Glanz
    -------------------------------------------------------------------------- */
 .BasicUI .appportrait_LibraryItemBox.appportrait_LibraryItemBox {
+  /* 清掉 Steam 原生卡片的 filter: drop-shadow，否则圆角四角会画出硬边/月牙阴影 */
+  filter: none;
   transform: perspective(900px) rotateX(0deg) rotateY(0deg) scale(1);
   transition: transform var(--tvfx-dur) var(--tvfx-spring),
     box-shadow var(--tvfx-dur) var(--tvfx-ease) !important;
