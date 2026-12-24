@@ -151,6 +151,7 @@ button.gamepaddialog_Button.DialogButton[disabled].gpfocus {
    视觉左右留白约 4.7px / 6px；右边距 5px 避免贴屏幕右缘在聚焦放大时被裁切。
    无框头像仍保持原生 52px 胶囊。 */
 .header_HeaderItem:has(.avatarFrame) {
+  height: 40px;
   padding: 0 9px 0 7px !important;
   margin-right: 5px;
   border-radius: min(var(--tvrd-r-s), 6px) !important;
