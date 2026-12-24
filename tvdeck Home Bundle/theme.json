@@ -1,7 +1,7 @@
 {
   "name": "tvdeck Home Bundle",
   "description": "Combines tvdeck Focus Effect, Global Rounded Corners (with size and optional Card Lift), Recent Games At Bottom, Titles Above Cards, Hide Friends Playing and Transparent Play Bar into one standalone theme, with bright background, focus effect, corner size, separate play button, context menu style/background and Main/QAM panel style options.",
-  "version": "1.3.18",
+  "version": "1.3.19",
   "author": "Honchane",
   "manifest_version": 9,
   "tabs": {
