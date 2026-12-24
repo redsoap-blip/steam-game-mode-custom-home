@@ -23,7 +23,7 @@ It also adds a bright home background option matching tvdeck's Top Shelf styling
 - **Separate Play Button** (default `Yes`) — splits the Play button and its dropdown arrow into two independent buttons with a 12px gap; the arrow keeps its native 24×48 strip size with a `--tvrd-r-s` corner radius. Turn it off for Steam's joined pill.
 - **Context Menu Style** (slider, default `tvdeck`) — `Native` → `Light` → `tvdeck` panel surface for context menus.
 - **Context Menu Background** (slider, default `Blur`) — `No Scrim` → `Native` → `Blur` full-screen backdrop behind context menus.
-- **Main/QAM Panel Style** (slider, default `Frosted`) — `Native` → `Frosted` → `Slate` surface for the Main Menu, in-game navigation/App columns and QAM.
+- **Main/QAM Panel Style** (slider, default `Frosted`) — `Native` → `Frosted` surface for the Main Menu, in-game navigation/App columns and QAM.
 
 Rounded corners also cover the friend avatars in Quick Access, the game details friend section and activity feed, the friend hover popup, the `+N` remainder tile, achievement and review icons, the game info box art, the context menu and more; everything follows the `Rounded Corners` toggle and `Corner Size` slider.
 
