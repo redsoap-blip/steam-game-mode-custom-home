@@ -2,7 +2,7 @@
 
 Standalone CSS Loader theme that combines the four tvdeck-derived home screen themes plus tvdeck's global rounded corners into one entry:
 
-- **tvdeck Focus Effect** — focus scaling, shadows, card parallax and gloss across Big Picture, the main menu, QAM and toasts.
+- **tvdeck Focus Effect** — focus scaling, shadows and card parallax across Big Picture, the main menu, QAM and toasts (Steam's native card focus sheen sweep is preserved).
 - **Recent Games At Bottom** — docks the Recent Games card row with its name and playtime labels to the bottom of the home screen.
 - **Titles Above Cards** — moves game titles above their tiles in the Recent Games row and hides the redundant heading.
 - **Hide Friends Playing** — hides the friend avatars Steam draws on game tiles when friends are playing that game.
@@ -14,7 +14,7 @@ It also adds a bright home background option matching tvdeck's Top Shelf styling
 ## Options
 
 - **Bright Background** (default `Yes`) — shows the large home background artwork at full brightness with tvdeck's gradient mask and without the colour glow under the tiles; turn it off for Steam's default dimmed artwork.
-- **Focus Effect** (slider, default `Apple TV (Parallax)`) — `Off` → `Subtle` → `Apple TV (Parallax)`.
+- **Focus Effect** (slider, default `Apple TV (Parallax)`) — `Off` → `Subtle` → `Apple TV (Parallax)`. Controls scaling and parallax only; Steam's native focus sheen sweep always runs as Steam designed.
 - **Rounded Corners** (default `Yes`) — enables the global rounded corners. Turn it off for Steam's default sharp corners.
 - **Corner Size** (slider, default `Standard`) — `Squarer` → `Standard` → `Rounder` corner radii.
 - **Card Lift** (default `No`) — adds the lift styling to Home and Library covers: glass base, soft resting shadow, a larger/softer shadow and brightness boost on focus, with four-side bright outlines and Steam's native 2px focus outline removed. Rounded clipping (radius from `Corner Size`) and focus scaling/parallax always stay on; turning Card Lift off restores Steam's native border and focus outline. Replaces the separate Home Card Lift theme.

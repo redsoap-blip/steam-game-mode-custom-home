@@ -14,7 +14,6 @@
   --tvfx-focus-shadow: 0 14px 28px -6px rgba(0, 0, 0, 0.55), 0 4px 10px rgba(0, 0, 0, 0.28);
   --tvfx-parallax: tvfx-parallax 6.4s ease-in-out var(--tvfx-dur) infinite;
   --tvfx-parallax-wide: tvfx-parallax-soft 6.4s ease-in-out var(--tvfx-dur) infinite;
-  --tvfx-gloss: 1;
 
   /* ---- Bewegung --------------------------------------------------------- */
   --tvfx-dur: 0.3s;
@@ -49,14 +48,6 @@
   25%  { transform: perspective(1400px) rotateX(1.2deg) rotateY(-1.4deg) scale(var(--tvfx-card-scale)); }
   75%  { transform: perspective(1400px) rotateX(-0.9deg) rotateY(1.4deg) scale(var(--tvfx-card-scale)); }
   100% { transform: perspective(1400px) rotateX(0deg) rotateY(0deg) scale(var(--tvfx-card-scale)); }
-}
-
-/* Lichtreflex, der synchron zur Parallax-Bewegung über die Kachel wandert */
-@keyframes tvfx-glare {
-  0%   { background-position: 50% 0%; }
-  25%  { background-position: 18% 8%; }
-  75%  { background-position: 82% 4%; }
-  100% { background-position: 50% 0%; }
 }
 
 /* Bewegung reduzieren: Steam-Einstellung „Bewegung reduzieren“ / Low-Perf */

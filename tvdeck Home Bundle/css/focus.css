@@ -1,6 +1,6 @@
 /* ==========================================================================
    tvdeck Focus Effect – eigenständige Fokus-Effekte
-   Nur Bewegung: Skalierung, Schatten, Karten-Parallax und Glanz.
+   Nur Bewegung: Skalierung, Schatten und Karten-Parallax. Karten-Glanz bleibt bei Steam.
    Farben, Hintergründe, Radien und Layout bleiben bei Steam bzw. anderen Themes.
    ========================================================================== */
 
@@ -305,7 +305,7 @@ button.gamepaddialog_Button.DialogButton[disabled].gpfocus {
 }
 
 /* --------------------------------------------------------------------------
-   Spiele-Kacheln: Skalierung, Parallax, Glanz
+   Spiele-Kacheln: Skalierung, Parallax（聚焦扫光保留 Steam 原生 ::after）
    -------------------------------------------------------------------------- */
 .BasicUI .appportrait_LibraryItemBox.appportrait_LibraryItemBox {
   /* 清掉 Steam 原生卡片的 filter: drop-shadow，否则圆角四角会画出硬边/月牙阴影 */
@@ -328,22 +328,7 @@ button.gamepaddialog_Button.DialogButton[disabled].gpfocus {
   z-index: 20;
 }
 
-.BasicUI .appportrait_LibraryItemBox.appportrait_LibraryItemBox::after {
-  background: radial-gradient(120% 70% at 50% 0%, rgba(255, 255, 255, 0.4) 0%,
-    rgba(255, 255, 255, 0.1) 36%, rgba(255, 255, 255, 0) 62%);
-  background-size: 220% 220%;
-  border-radius: inherit;
-  mix-blend-mode: soft-light;
-  opacity: 0 !important;
-  animation: none !important;
-  transition: opacity 0.3s ease;
-}
-
-.BasicUI .appportrait_LibraryItemBox.appportrait_LibraryItemBox.Focusable:focus::after,
-.BasicUI .appportrait_LibraryItemBox.appportrait_LibraryItemBox.gpfocus::after {
-  opacity: var(--tvfx-gloss) !important;
-  animation: tvfx-glare 6.4s ease-in-out var(--tvfx-dur) infinite !important;
-}
+/* 聚焦扫光还原为 Steam 原生（.gpfocus::after 斜向亮带一次性扫光），不再覆盖 ::after */
 
 .basicgamecarousel_Featured .appportrait_LibraryItemBox.appportrait_LibraryItemBox {
   --tvfx-card-scale: var(--tvfx-card-scale-wide);
@@ -407,8 +392,7 @@ button.gamepaddialog_Button.DialogButton[disabled].gpfocus {
   transform: translateX(calc((var(--tvfx-card-scale-wide) - 1) * 35vw + var(--tvfx-focus-gap)));
 }
 
-.LowPerfMode .appportrait_LibraryItemBox.appportrait_LibraryItemBox.gpfocus,
-.LowPerfMode .appportrait_LibraryItemBox.appportrait_LibraryItemBox.gpfocus::after {
+.LowPerfMode .appportrait_LibraryItemBox.appportrait_LibraryItemBox.gpfocus {
   animation: none !important;
 }
 
