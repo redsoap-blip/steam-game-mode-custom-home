@@ -34,12 +34,7 @@
   pointer-events: auto;
 }
 
-/* 4) Keep the "Recent Games" heading visible (Steam fades it out via HeaderExit). */
-.gamepadhome_RecentSection .gamepadhomerecentgames_RecentGamesHeaderLabel {
-  opacity: 0.7 !important;
-}
-
-/* 5) Do not clip the label zone: the fixed 52px height plus the offset is not
+/* 4) Do not clip the label zone: the fixed 52px height plus the offset is not
       enough for two lines. */
 .gamepadhome_RecentSection .gamepadhomerecentgames_RecentGamesContainer,
 .gamepadhome_RecentSection .gamepadhomerecentgames_RecentGamesInnerContainer,
@@ -54,7 +49,7 @@
   padding-bottom: 4px;
 }
 
-/* 6) Keep the large artwork at the top while the cluster is docked at the
+/* 5) Keep the large artwork at the top while the cluster is docked at the
       bottom: height = cluster height (100%) + original 24vh padding, shifted up
       so it starts at y=0 of the viewport. */
 .gamepadhome_RecentSection .gamepadhomerecentgames_RecentGamesBackgroundContainer {
@@ -62,15 +57,10 @@
   transform: translateY(calc(100% - 100vh - var(--recent-bottom-art-pad) + var(--tv-label-gap) + 8px));
 }
 
-/* 7) Steam renders every shelf below the hero (the "Recently Updated" row and
+/* 6) Steam renders every shelf below the hero (the "Recently Updated" row and
       similar) inside the tabbed content area. With the Recent Games cluster
       pinned to the bottom edge that area shows through underneath it and
       overlaps the docked cards, so it is removed entirely. */
-.gamepadpage_GamepadPage .gamepadhome_TabbedContent .gamepadtabbedpage_GamepadTabbedPage div,
-.gamepadpage_GamepadPage .gamepadhome_TabbedContent .gamepadtabbedpage_GamepadTabbedPage button {
-  display: none !important;
-}
-
 .gamepadhome_TabbedContent {
   display: none;
 }
