@@ -232,16 +232,13 @@ button.gamepaddialog_Button.DialogButton[disabled].gpfocus {
 }
 
 /* --------------------------------------------------------------------------
-   Kontextmenüs: 大底容器（与 QAM / 主菜单的 Steam 原生深蓝底色统一）
-   面板和菜单项常态都用 Steam 侧栏/QAM 的原生底色 rgb(14,20,27)（#0e141b），
-   悬停/聚焦/选中/破坏性项仍由 Steam 原生规则提供高亮色。
+   Kontextmenüs: 大底容器（底色/内描边由 Context Menu Style 档位文件提供，
+   这里只管内边距与容器几何）
    -------------------------------------------------------------------------- */
 .gamepadcontextmenu_contextMenuContents {
-  background: rgb(14, 20, 27) !important;
   padding: 18px !important;
   box-sizing: border-box !important;
   max-height: 100% !important;
-  box-shadow: none !important;
   /* 原生 filter: drop-shadow 会在圆角四角画出奇怪的硬边阴影，改为独立图层 */
   filter: none;
 }
