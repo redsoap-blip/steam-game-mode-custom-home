@@ -1,12 +1,18 @@
 /* ==========================================================================
    tvdeck Rounded – Card Lift（可选）
-   首页 / 库封面卡片的浮起外观：玻璃底色 + 休止/聚焦外阴影 + 聚焦提亮。
-   圆角裁剪在 rounded.css；过渡与去四边亮光（含原生聚焦白框）在 focus.css。
+   首页 / 库封面卡片的浮起外观：去四边亮光（含原生 2px 聚焦白框）+ 玻璃底色 +
+   休止/聚焦外阴影 + 聚焦提亮。仅在 Card Lift 开启时注入；关闭后恢复 Steam 原生描边。
+   圆角裁剪在 rounded.css，基础过渡在 focus.css（此处补 filter 过渡使聚焦提亮平滑）。
    ========================================================================== */
 
 .BasicUI .appportrait_LibraryItemBox.appportrait_LibraryItemBox {
+  border: 0 !important;
+  outline: none !important;
   background-color: rgba(28, 28, 31, 0.86) !important;
   box-shadow: var(--tvrd-card-rest-shadow) !important;
+  transition: transform var(--tvfx-dur) var(--tvfx-spring),
+    filter 0.18s ease,
+    box-shadow var(--tvfx-dur) var(--tvfx-ease) !important;
 }
 
 .BasicUI .appportrait_LibraryItemBox.appportrait_LibraryItemBox.Focusable:focus,
