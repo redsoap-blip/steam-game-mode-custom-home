@@ -24,7 +24,6 @@ It also adds a bright home background option matching tvdeck's Top Shelf styling
 - **Context Menu Style** (slider, default `tvdeck`) — `Native` → `Light` → `tvdeck` panel surface for context menus.
 - **Context Menu Background** (slider, default `Blur`) — `No Scrim` → `Native` → `Blur` full-screen backdrop behind context menus.
 - **Main/QAM Panel Style** (slider, default `Frosted`) — `Native` → `Frosted` surface for the Main Menu, in-game navigation/App columns and QAM.
-- **Tabular Numbers** (default `Yes`) — uses equal-width digits for the clock, battery percentage, slider/download values and similar readouts so they don't shift when the number changes; sets no font stack, so Steam's font or a font plugin stays in control.
 
 Rounded corners also cover the friend avatars in Quick Access, the game details friend section and activity feed, the friend hover popup, the `+N` remainder tile, achievement and review icons, the game info box art, the context menu and more; everything follows the `Rounded Corners` toggle and `Corner Size` slider.
 
