@@ -1,8 +1,10 @@
 /* ==========================================================================
    tvdeck Rounded – Card Lift（可选）
    首页 / 库封面卡片的完整外观，取自 tvdeck 的 home-card-lift.css：
-   12px 圆角 + 裁剪 + 玻璃底色 + 顶棱高光 + 1px 描边 + 休止/聚焦阴影。
+   卡片圆角（--tvrd-r-card）+ 裁剪 + 玻璃底色 + 顶棱高光 + 1px 描边 + 休止/聚焦阴影。
    关闭时只保留 rounded.css 的圆角与裁剪。
+   注意：内层封面图圆角由 rounded.css 与卡片外框对齐，描边画在 ::before 上层，
+   避免被不透明的封面图盖住（inset 阴影/边框画在子内容下层，只会从圆角缝隙透出）。
    ========================================================================== */
 
 .BasicUI .appportrait_LibraryItemBox.appportrait_LibraryItemBox {
@@ -11,25 +13,46 @@
   box-sizing: border-box !important;
   /* 玻璃底：图片未铺满或加载中时露出，不参与图片区的视觉 */
   background-color: rgba(28, 28, 31, 0.86) !important;
-  /* 不用 border-top + outline：聚焦态 filter/perspective 下 outline 会在四角单独光栅化成粗月牙 */
   border: 0 !important;
   outline: none !important;
-  /* 1px 内描边 + 顶棱高光统一用 inset 阴影画，沿圆角等宽、与封面同一绘制阶段 */
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    var(--tvrd-card-rest-shadow) !important;
+  box-shadow: var(--tvrd-card-rest-shadow) !important;
   transition:
     transform var(--tvrd-dur) var(--tvrd-spring),
     filter 0.18s ease,
     box-shadow var(--tvrd-dur) var(--tvrd-ease) !important;
 }
 
+/* 上层 1px 描边 + 顶棱高光：在封面图之上沿圆角等宽绘制，不被图片遮挡 */
+.BasicUI .appportrait_LibraryItemBox.appportrait_LibraryItemBox::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  box-sizing: border-box !important;
+  border: 0 !important;
+  border-radius: inherit !important;
+  background: none !important;
+  mix-blend-mode: normal !important;
+  filter: none !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+  opacity: 1 !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+  transition: box-shadow 0.18s ease !important;
+}
+
 .BasicUI .appportrait_LibraryItemBox.appportrait_LibraryItemBox.Focusable:focus,
 .BasicUI .appportrait_LibraryItemBox.appportrait_LibraryItemBox.gpfocus {
   filter: brightness(1.07) saturate(1.04) !important;
+  box-shadow: var(--tvrd-card-shadow) !important;
+}
+
+.BasicUI .appportrait_LibraryItemBox.appportrait_LibraryItemBox.Focusable:focus::before,
+.BasicUI .appportrait_LibraryItemBox.appportrait_LibraryItemBox.gpfocus::before {
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.34),
-    var(--tvrd-card-shadow) !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.34) !important;
 }

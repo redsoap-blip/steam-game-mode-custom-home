@@ -202,6 +202,15 @@ button.gamepaddropdown_DropDownControlButton.DialogButton {
   overflow: hidden !important;
 }
 
+/* 卡片内封面图必须与外框同半径：下方截图列表规则给 libraryassetimage_* 设了 r-m(16px)，
+   大于外框 r-card(12px) 时内图四角切得更深，会在四角留下月牙缝透出底层描边 */
+.BasicUI .appportrait_LibraryItemBox .libraryassetimage_Container,
+.BasicUI .appportrait_LibraryItemBox .libraryassetimage_Image,
+.BasicUI .appportrait_LibraryItemBox .libraryassetimage_LandscapeImage,
+.BasicUI .appportrait_LibraryItemBox .libraryassetimage_GreyBackground {
+  border-radius: var(--tvrd-r-card) !important;
+}
+
 .BasicUI .appportrait_LibraryItemBoxSubscript {
   border-radius: 0 0 var(--tvrd-r-xs) var(--tvrd-r-xs) !important;
 }
