@@ -1,7 +1,8 @@
 /* ==========================================================================
    Main/QAM Panel Style · Frosted Glass（Steam 原生深蓝黑磨砂玻璃）
-   贴合 Steam 侧栏/QAM 原生底色 rgb(14,20,27) 的半透明版本 rgba(14,20,27,.78)
-   + 轻模糊 blur(26px) saturate(140%)，保留磨砂玻璃通透感但与原生色调一致；
+   贴合 Steam 侧栏/QAM 原生底色 rgb(14,20,27) 的半透明版本 rgba(14,20,27,.62)，
+   透度与模糊/饱和度（blur(34px) saturate(185%)）保持原 Frosted 的通透手感，
+   只把中性灰换成 Steam 原生深蓝黑色相；
    主菜单/导航列保留原有面板阴影与玻璃内描边，QAM 保留 ::after 高光边。
    ========================================================================== */
 
@@ -10,6 +11,6 @@
 ._xfZ18oWU_NavigationColumn,
 ._xfZ18oWU_AppColumn,
 ._xfZ18oWU_AppColumn._xfZ18oWU_FocusedColumn {
-  background: rgba(14, 20, 27, 0.78) !important;
-  backdrop-filter: blur(26px) saturate(140%) !important;
+  background: rgba(14, 20, 27, 0.62) !important;
+  backdrop-filter: blur(34px) saturate(185%) !important;
 }
