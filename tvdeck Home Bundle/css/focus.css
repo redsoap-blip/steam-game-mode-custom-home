@@ -243,11 +243,19 @@ button.gamepaddialog_Button.DialogButton[disabled].gpfocus {
   filter: none;
 }
 
-/* 外阴影放到独立图层（与面板同圆角），圆角外不再被 Chromium 栅格成硬边 */
+/* 外阴影放到独立图层（与面板同圆角），圆角外不再被 Chromium 栅格成硬边。
+   注意：overflow:visible 会让该 flex 子项的自动最小高度（min-height:auto）
+   变成整列内容高度，导致带子菜单（如分辨率「更多选项」33 项）时长列表撑破
+   弹层可视高度（容器被顶出屏幕上方，子菜单 max-height:100% 相对被撑高的父级
+   计算而失效）。这里保留 overflow:visible 让 ::before 外阴影不被裁切，但必须
+   同时写 min-height:0 与 max-height:100%（相对父级 BasicContextMenu 的可用高
+   度），让容器收缩回弹层内、由子菜单自身 overflow:auto 滚动。 */
 .gamepadcontextmenu_BasicContextMenuContainer {
   position: relative;
   overflow: visible;
   isolation: isolate;
+  min-height: 0;
+  max-height: 100%;
 }
 
 .gamepadcontextmenu_BasicContextMenuContainer::before {
