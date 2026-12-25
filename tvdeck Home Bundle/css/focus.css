@@ -266,6 +266,26 @@ button.gamepaddialog_Button.DialogButton[disabled].gpfocus {
   background: transparent;
 }
 
+/* 游戏「继续」项（ResumeGameInProgress）带 library_ContextMenuAction(OTYVuJUC6q4-)，
+   却不带 .Play/.Resume 等原生主操作类：Steam 原生 `.BasicUIContextMenu .OTYVuJUC6q4-`
+   的纯黑底（特异性 0,2,0）会裸露成黑块，并盖掉聚焦高亮（聚焦深字+黑底不可读）。
+   这里只修这一项：常态保持透明底（透出面板玻璃底，与其它菜单项一致）、悬停原生
+   灰蓝、聚焦使用 Steam 原生主操作蓝渐变（.Resume 蓝色，不透明度 1）+ 白字；
+   其余菜单项完全不动。 */
+.gamepadcontextmenu_contextMenuItem.ResumeGameInProgress {
+  background-color: transparent;
+}
+
+.gamepadcontextmenu_contextMenuItem.ResumeGameInProgress:hover {
+  background-color: rgb(61, 68, 80);
+}
+
+.gamepadcontextmenu_contextMenuItem.ResumeGameInProgress:is(.gamepadcontextmenu_Focused, .gamepadcontextmenu_active) {
+  --gradient-opacity: 1;
+  background: linear-gradient(to right, rgba(71, 191, 255, var(--gradient-opacity)) 0%, rgba(26, 67, 192, var(--gradient-opacity)) 160%);
+  color: rgb(255, 255, 255);
+}
+
 .gamepadcontextmenu_ContextMenuSeparator {
   height: 1px !important;
   min-height: 1px !important;
