@@ -284,15 +284,12 @@ button.gamepaddialog_Button.DialogButton[disabled].gpfocus {
 .gamepadcontextmenu_BasicContextMenuContainer
   .gamepadcontextmenu_contextMenuContents + .gamepadcontextmenu_contextMenuContents .gamepadcontextmenu_contextMenuItem {
   min-width: 0 !important;
+  /* 去掉 280px 下限后，较长可断行文字会在 fit-content 面板里折行；强制单行，宽度仍贴合最长项 */
+  white-space: nowrap !important;
 }
 
 .gamepadcontextmenu_BasicContextMenuContainer:has(> .gamepadcontextmenu_contextMenuContents + .gamepadcontextmenu_contextMenuContents)::before {
   box-shadow: none !important;
-}
-
-/* 展开子菜单时 Steam 会在顶部插入同名标题栏（BasicContextMenuHeader），属冗余提示并会把左页往下顶，隐藏之 */
-.gamepadcontextmenu_BasicContextMenuModal:has(> .gamepadcontextmenu_BasicContextMenuContainer > .gamepadcontextmenu_contextMenuContents + .gamepadcontextmenu_contextMenuContents) > .gamepadcontextmenu_BasicContextMenuHeader {
-  display: none !important;
 }
 
 .gamepadcontextmenu_contextMenuContents:has(+ .gamepadcontextmenu_contextMenuContents) {
