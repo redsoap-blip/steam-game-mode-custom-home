@@ -239,6 +239,10 @@ button.gamepaddialog_Button.DialogButton[disabled].gpfocus {
   padding: 18px !important;
   box-sizing: border-box !important;
   max-height: 100% !important;
+  width: fit-content;
+  /* transition 常驻（不放在 :has 多列条件下），保证收起子菜单、多列条件解除后回退过渡照常执行 */
+  transition: transform 0.24s cubic-bezier(0.16, 0.86, 0.43, 0.99),
+    filter 0.24s cubic-bezier(0.16, 0.86, 0.43, 0.99);
   /* 原生 filter: drop-shadow 会在圆角四角画出奇怪的硬边阴影，改为独立图层 */
   filter: none;
 }
@@ -266,6 +270,56 @@ button.gamepaddialog_Button.DialogButton[disabled].gpfocus {
   box-shadow: var(--tv-panel-shadow);
   pointer-events: none;
   z-index: -1;
+}
+
+/* 子菜单级联（如设置→显示→分辨率「更多选项」）：
+   - 含子菜单项的菜单去掉原生菜单项 min-width:280px 下限（展开前后一致生效，左页宽度不随呼出变化），
+     两页均按 fit-content 贴合文字宽度，普通不含子菜单的右键菜单不受影响。
+   - 右页绝对定位脱离 flex 文档流并叠在左页右缘内侧 20px（只压卡片外缘，避开左页「更多选项」箭头），
+     因此外容器尺寸不变、左页 x/y 位置在展开前后完全不动，也不挡文字与箭头。
+   - 左页缩小 0.96 并压暗后退（避免外层 ::before 矩形阴影留在未缩放位置形成外框，展开时关掉它）；
+     右页提亮并带左侧投影浮在上层，呼出带轻滑淡入、回退时左页平滑回亮还原。 */
+.gamepadcontextmenu_BasicContextMenuContainer
+  .gamepadcontextmenu_contextMenuContents:has(.gamepadcontextmenu_SubMenu) .gamepadcontextmenu_contextMenuItem,
+.gamepadcontextmenu_BasicContextMenuContainer
+  .gamepadcontextmenu_contextMenuContents + .gamepadcontextmenu_contextMenuContents .gamepadcontextmenu_contextMenuItem {
+  min-width: 0 !important;
+}
+
+.gamepadcontextmenu_BasicContextMenuContainer:has(> .gamepadcontextmenu_contextMenuContents + .gamepadcontextmenu_contextMenuContents)::before {
+  box-shadow: none !important;
+}
+
+/* 展开子菜单时 Steam 会在顶部插入同名标题栏（BasicContextMenuHeader），属冗余提示并会把左页往下顶，隐藏之 */
+.gamepadcontextmenu_BasicContextMenuModal:has(> .gamepadcontextmenu_BasicContextMenuContainer > .gamepadcontextmenu_contextMenuContents + .gamepadcontextmenu_contextMenuContents) > .gamepadcontextmenu_BasicContextMenuHeader {
+  display: none !important;
+}
+
+.gamepadcontextmenu_contextMenuContents:has(+ .gamepadcontextmenu_contextMenuContents) {
+  margin-inline-end: 0 !important;
+  transform: scale(0.96);
+  transform-origin: center center;
+  filter: brightness(0.62) saturate(0.85);
+}
+
+@keyframes tvdeck-sub-cascade-in {
+  from { opacity: 0; transform: translateX(-14px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.gamepadcontextmenu_BasicContextMenuContainer > .gamepadcontextmenu_contextMenuContents + .gamepadcontextmenu_contextMenuContents {
+  position: absolute;
+  inset-inline-start: calc(100% - 20px);
+  right: auto;
+  top: 0;
+  bottom: auto;
+  height: fit-content;
+  max-height: 100%;
+  width: fit-content;
+  z-index: 1;
+  filter: brightness(1.12);
+  box-shadow: -14px 6px 30px rgba(0, 0, 0, 0.58), -4px 0 12px rgba(0, 0, 0, 0.34), rgba(255, 255, 255, 0.15) 0 0 0 1px inset !important;
+  animation: tvdeck-sub-cascade-in 0.24s cubic-bezier(0.16, 0.86, 0.43, 0.99);
 }
 
 /* 常态行透明，让面板玻璃底色透出；不加 !important，Steam 原生的
