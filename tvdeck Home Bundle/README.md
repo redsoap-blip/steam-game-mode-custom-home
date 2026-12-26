@@ -25,6 +25,7 @@ It also adds a bright home background option matching tvdeck's Top Shelf styling
 - **Context Menu Style** (slider, default `tvdeck`) — `Native` → `Light` → `tvdeck` panel surface for context menus.
 - **Context Menu Background** (slider, default `Blur`) — `No Scrim` → `Native` → `Blur` full-screen backdrop behind context menus.
 - **Main/QAM Panel Style** (slider, default `Frosted`) — `Native` → `Frosted` surface for the Main Menu, in-game navigation/App columns and QAM.
+- **Main/QAM Scrim** (slider, default `Native`) — `Native` → `No Blur` → `No Dim` → `Off` backdrop layer on the Steam main window when opening the Main Menu or Quick Access Menu (both are affected at once). `Native` keeps Steam's `rgba(0,0,0,0.7)` dim + `blur(8px)`; `No Blur` keeps the dim without blur; `No Dim` keeps the blur without the dim; `Off` hides the scrim entirely.
 
 Rounded corners also cover the friend avatars in Quick Access, the game details friend section and activity feed, the friend hover popup, the `+N` remainder tile, achievement and review icons, the game info box art, the context menu and more; everything follows the `Rounded Corners` toggle and `Corner Size` slider.
 
