@@ -54,6 +54,23 @@ button.gamepaddialog_Button.DialogButton[disabled].gpfocus {
     box-shadow var(--tvfx-dur) var(--tvfx-ease);
 }
 
+/* 游戏属性页：Field 行聚焦时 scale(var(--tvfx-row-scale)) 沿用原生 transform-origin
+   12% center 向右放大，行宽等于 DialogBody（overflow auto）内容宽，放大后右侧溢出
+   被裁切，贴右的开关/下拉箭头被切掉。给属性页 DialogBody 预留按宽度自适应的水平
+   余量（左 0.3% / 右 1.5%，覆盖 12% origin 放大及 spring 过冲，任意窗口宽度都不裁）。 */
+body:has(.appproperties_AppProperties) .DialogBody {
+  padding-left: 0.3%;
+  padding-right: 1.5%;
+}
+
+/* 属性页内的按钮/下拉行：全局按钮聚焦放大 --tvfx-focus-scale(1.06) 在窄内容列里
+   左右各扩约 23px，超出 DialogBody 被裁（下拉行白色高亮左右被切）。属性页内改用
+   与普通行一致的 row-scale(1.015)，保留弹性放大且不溢出。 */
+body:has(.appproperties_AppProperties) button.gamepaddialog_Button.DialogButton.gpfocus,
+body:has(.appproperties_AppProperties) button.gamepaddialog_Button.DialogButton:enabled.gpfocus {
+  transform: scale(var(--tvfx-row-scale)) !important;
+}
+
 .gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocus,
 .gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocuswithin:has(.gamepaddialog_Toggle.gpfocus) {
   transform: scale(var(--tvfx-row-scale));

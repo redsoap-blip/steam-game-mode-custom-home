@@ -67,6 +67,45 @@ button.gamepaddropdown_DropDownControlButton.DialogButton {
   border-radius: var(--tvrd-r-s) !important;
 }
 
+/* --------------------------------------------------------------------------
+   游戏属性 →「游戏版本及测试版」说明框与 Beta 版本表
+   原生结构的问题：
+   - 说明框是 gamepaddialog_Field + NoBottomGap，原生 padding:0、文字顶满 40px 灰盒，
+     套上 r-s 圆角后四角文字被圆弧挤切；仅在本表存在时补内边距，高度随内容自动撑开。
+   - BetaHeaderRow 是直角灰条，BetaRow 是无间隙直角条；外层 BetasTable 带原生
+     1px 深色边框（rgb(14,20,27)）和 inset 内阴影（box-shadow: rgba(0,0,0,0.25) 0 4px 4px inset），
+     圆角卡片外侧/四角会露出方角黑框和暗影底。
+   - 改成：表头与每行各自 r-s 圆角成独立卡片（行间距 6px），隐藏外层边框色与内阴影
+     （保留 1px 透明边框占位，不改变行宽对齐）；行加 overflow:hidden，把首格单元格上的
+     原生蓝色聚焦竖条（border-left）裁进圆角内沿。
+   注：._zzZzSSlx_* 与 .appproperties_NoBottomGap 均为 css_translations.json 中登记的
+   有效语义别名，CSS Loader 加载时会翻译成当前 Steam 版本的哈希类名。 */
+body:has(._zzZzSSlx_BetasTable) .gamepaddialog_Field.appproperties_NoBottomGap {
+  padding: 10px 14px !important;
+}
+
+._zzZzSSlx_BetasTable {
+  border-color: transparent !important;
+  box-shadow: none !important;
+  gap: 6px !important;
+}
+
+._zzZzSSlx_BetaHeaderRow {
+  border-radius: var(--tvrd-r-s) !important;
+}
+
+._zzZzSSlx_BetaRow {
+  border-radius: var(--tvrd-r-s) !important;
+  overflow: hidden !important;
+}
+
+/* 焦点落在 Beta 行上时，全局 FocusRing 紧贴该行外沿并与行同圆角（offset 0）；
+   焦点移出 Beta 行（.gpfocus 消失）后自动恢复主题默认外扩距离，不影响其它页面。 */
+body:has(._zzZzSSlx_BetaRow.gpfocus) .focusring_FocusRing {
+  outline-offset: 0px !important;
+  border-radius: var(--tvrd-r-s) !important;
+}
+
 .gamepaddialog_BasicTextInput,
 .BasicUI .gamepaddialog_BasicTextInput {
   border-radius: var(--tvrd-r-s) !important;
