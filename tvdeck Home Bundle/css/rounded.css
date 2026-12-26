@@ -150,6 +150,12 @@ body:has(._zzZzSSlx_BetaRow.gpfocus) .focusring_FocusRing {
   border-radius: var(--tvrd-r-s) !important;
 }
 
+/* 截图分享等菜单的内层深色容器（ContainerGamepad / _1bJqBxnJqUE-）原生为直角矩形，
+   贴在 28px 圆角菜单面板里四角突兀；给 r-s 圆角与面板同心协调。 */
+.gamepadcontextmenu_BasicContextMenuContainer ._1bJqBxnJqUE- {
+  border-radius: var(--tvrd-r-s) !important;
+}
+
 /* --------------------------------------------------------------------------
    对话框 / 模态窗
    -------------------------------------------------------------------------- */
@@ -178,23 +184,6 @@ body:has(._zzZzSSlx_BetaRow.gpfocus) .focusring_FocusRing {
 .header_HeaderDownloadProgressBarBackground {
   border-radius: var(--tvrd-r-pill) !important;
   overflow: hidden;
-}
-
-/* 顶栏当前用户头像：只给头像图片加 r-s 圆角（原来强制 50% 圆形）。
-   不要给外层容器加 overflow:hidden —— 会裁掉超出 32px 头像盒子的 Steam 头像框 avatarFrame。 */
-/* 只命中头像图片本身（img.avatar），不要用 `img` 泛匹配：
-   头像框图片（avatarFrame 内的 img）也是容器里的 img，给它加圆角会把框的边角裁掉。 */
-.header_CurrentUserAvatar img.avatar {
-  border-radius: var(--tvrd-r-s) !important;
-}
-
-/* 佩戴 Steam 头像框时，头像图片保持方角贴合头像框内沿；
-   否则圆角会在方框四角露出黑角（未佩戴头像框的头像仍保持 r-s 圆角）。
-   覆盖两种框结构：通用 avatarFrame 容器，以及好友悬浮资料弹窗里
-   直接作为 avatarHolder 子元素的 miniprofile_Frame 图片。 */
-.avatarHolder:has(.avatarFrame) img.avatar,
-.avatarHolder:has(.miniprofile_Frame) img.avatar {
-  border-radius: 0 !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -384,57 +373,8 @@ body:has(._zzZzSSlx_BetaRow.gpfocus) .focusring_FocusRing {
   overflow: hidden;
 }
 
-/* Steam 好友头像默认是直角，统一成圆形（含 QAM / 列表 / 详情页） */
-img.avatar {
-  border-radius: 50% !important;
-}
-
-/* 游戏详情页好友区：头像用 r-s（与好友卡片 16px/52px 的比例接近），
-   不用 r-m——头像仅 36px，16px 半径占 44% 看起来仍是圆的 */
-._gFV3re5o_GamepadFriendSectionItem img.avatar,
-.appdetailsfriendssection_AvatarAndLabel img.avatar {
-  border-radius: var(--tvrd-r-s) !important;
-}
-
-/* 好友「最近玩过」折叠网格末尾的 +N 方块：与同排头像同圆角 */
-._gFV3re5o_Remainder {
-  border-radius: var(--tvrd-r-s) !important;
-}
-
-/* QAM 好友页：头像圆角与游戏详情页好友区保持同步（r-s） */
-.QAMFriendExpanded img.avatar {
-  border-radius: var(--tvrd-r-s) !important;
-}
-
-/* QAM 好友悬浮资料弹窗（portal 渲染在 .QAMFriendExpanded 之外）：头像圆角与好友区同步；
-   头像容器同半径圆角，让容器阴影跟随圆角走；img 自带的 box-shadow 去掉
-   （圆角裁剪 + img 阴影叠加时会在头像右侧多出一条重复头像图像的阴影条），容器阴影保留 */
-.miniProfileHover img.avatar,
-.miniProfileHoverInner img.avatar {
-  border-radius: var(--tvrd-r-m) !important;
-  box-shadow: none !important;
-}
-.miniProfileHoverInner .avatarHolder {
-  border-radius: var(--tvrd-r-m) !important;
-}
-
-/* 动态流（游戏活动页「活动」标签）：发帖人/评论者头像也用 r-s 圆角，与好友区/列表一致，
-   覆盖全局 img.avatar 的 50% 圆形；右侧竖条状态指示保持 Steam 原样 */
-.appactivityday_AppActivityDay img.avatar,
-.appactivityday_EventActorAvatar img.avatar {
-  border-radius: var(--tvrd-r-s) !important;
-}
-
-/* 设置 → 家庭 → 家庭成员：72px 大头像与好友悬浮弹窗大头像同比例，用 r-m 圆角，
-   和主题其它大头像一致；右侧在线状态竖条保持 Steam 原样 */
-.familysharedcomponents_FamilyMemberRow img.avatar {
-  border-radius: var(--tvrd-r-m) !important;
-}
-
-/* QAM 好友悬浮资料弹窗：面板圆角交给 bundle 圆角体系（已有 overflow:hidden 裁剪内部渐变层） */
-.miniProfileHoverInner {
-  border-radius: var(--tvrd-r-l) !important;
-}
+/* 头像、好友「最近玩过」+N 方块与好友悬浮资料弹窗圆角：
+   规则集中在 css/avatars.css（共享源 shared/avatars.css），本文件不再重复。 */
 
 /* --------------------------------------------------------------------------
    设置页左侧分类
@@ -518,10 +458,7 @@ img.avatar {
   border-radius: var(--tvrd-r-s) !important;
 }
 
-/* 主菜单当前用户头像：只给头像图片加 r-s 圆角（原来强制 50% 圆形），保留头像框 */
-.mainmenu_CurrentUserAvatar img.avatar {
-  border-radius: var(--tvrd-r-s) !important;
-}
+/* 主菜单当前用户头像：圆角统一由全局 img.avatar / --tvrd-avatar-r 控制 */
 
 ._xfZ18oWU_NavigationColumn {
   border-radius: var(--tvrd-r-xl) !important;
@@ -545,8 +482,8 @@ img.avatar {
   overflow: hidden;
 }
 
+/* 容器只负责裁剪；圆角由 Avatar Corners 档位（css/options/avatar-*.css）控制 */
 .shorttemplates_ShortTemplate .shorttemplates_ShortLogoDimensions {
-  border-radius: var(--tvrd-r-s) !important;
   overflow: hidden;
 }
 
