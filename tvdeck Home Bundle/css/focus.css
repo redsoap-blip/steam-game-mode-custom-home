@@ -622,6 +622,13 @@ body:has(.appproperties_AppProperties) .gamepaddialog_Field.gamepaddialog_Highli
   font-weight: 600;
 }
 
+/* 游戏内标题失焦后仍是 Active，字重保持 600。回到主页后也保持相同字重，
+   避免标题淡出时文字宽度突变，触发 Steam 跑马灯重新判断溢出。 */
+.mainmenu_Menu:not(.mainmenu_VR)
+  > div > [role="menuitem"]:has(.mainmenu_RunningAppIcon) > .mainmenu_ItemLabel {
+  font-weight: 600;
+}
+
 .mainmenu_Menu [role="menuitem"] div:has(> img) {
   background: transparent !important;
 }
@@ -648,12 +655,14 @@ body:has(.appproperties_AppProperties) .gamepaddialog_Field.gamepaddialog_Highli
   padding: 0 0 0 24px !important;
 }
 
-.mainmenu_Menu:not(.mainmenu_VR) > div:has(> [role="menuitem"].mainmenu_Active) {
+/* 回到主页后游戏行不带 Active；用运行中图标识别它，沿用游戏内的收起排布。 */
+.mainmenu_Menu:not(.mainmenu_VR)
+  > div:has(> [role="menuitem"].mainmenu_Active, > [role="menuitem"] .mainmenu_RunningAppIcon) {
   justify-content: flex-start !important;
 }
 
 .mainmenu_Menu.mainmenu_Collapsed:not(.mainmenu_VR)
-  > div > [role="menuitem"].mainmenu_Active {
+  > div > [role="menuitem"]:is(.mainmenu_Active, :has(.mainmenu_RunningAppIcon)) {
   width: 34px !important;
   height: auto !important;
   min-height: 34px !important;
@@ -663,8 +672,8 @@ body:has(.appproperties_AppProperties) .gamepaddialog_Field.gamepaddialog_Highli
   justify-content: flex-start !important;
 }
 
-/* 激活项在展开/收起时宽度与内边距过渡，和 Steam 的行滑动同步 */
-.mainmenu_Menu > div > [role="menuitem"].mainmenu_Active {
+/* 行的尺寸和间距与 Steam 原生标题的 320ms 淡出和位移同步。 */
+.mainmenu_Menu > div > [role="menuitem"]:is(.mainmenu_Active, :has(.mainmenu_RunningAppIcon)) {
   transition: transform var(--tvfx-dur) var(--tvfx-spring), background-color 0.15s ease,
     box-shadow var(--tvfx-dur) var(--tvfx-ease), width 0.32s ease-in-out,
     min-height 0.32s ease-in-out, margin 0.32s ease-in-out, padding 0.32s ease-in-out,

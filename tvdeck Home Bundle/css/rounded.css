@@ -450,7 +450,8 @@ body:has(._zzZzSSlx_BetaRow.gpfocus) .focusring_FocusRing {
   border-radius: 0 !important;
 }
 
-.mainmenu_Menu.mainmenu_Collapsed > div > [role="menuitem"].mainmenu_Active {
+.mainmenu_Menu.mainmenu_Collapsed
+  > div > [role="menuitem"]:is(.mainmenu_Active, :has(.mainmenu_RunningAppIcon)) {
   border-radius: var(--tvrd-r-s) !important;
 }
 
