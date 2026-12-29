@@ -1,6 +1,7 @@
 /* ==========================================================================
-   Main/QAM Panel Transparency · Yes Glass
-   贴合 Steam 侧栏/QAM 原生底色 rgb(14,20,27) 的半透明版本 rgba(14,20,27,.62)。
+   Main/QAM Panel Transparency · 10%–100% Glass
+   贴合 Steam 侧栏/QAM 原生底色 rgb(14,20,27) 的半透明版本；
+   透明度由 --tv-panel-alpha 控制：10%→0.962，…，100%→0.62（即原 Yes）。
    主菜单/QAM/游戏内菜单都是独立窗口，无法对后方画面做背景模糊，
    因此只保留半透明底色；面板阴影与内描边由 focus.css / rounded.css 提供。
    ========================================================================== */
@@ -10,5 +11,5 @@
 ._xfZ18oWU_NavigationColumn,
 ._xfZ18oWU_AppColumn,
 ._xfZ18oWU_AppColumn._xfZ18oWU_FocusedColumn {
-  background: rgba(14, 20, 27, 0.62) !important;
+  background: rgba(14, 20, 27, var(--tv-panel-alpha, 0.62)) !important;
 }
