@@ -8,12 +8,12 @@
 
 | 主题 | 作用 | 版本 |
 | --- | --- | --- |
-| [tvdeck Home Bundle](tvdeck%20Home%20Bundle/) | 合并 tvdeck Focus Effect、全局圆角（含尺寸与可选 Card Lift）、Recent Games At Bottom、Titles Above Cards、Hide Friends Playing 与 Transparent Play Bar，并提供明亮背景、焦点效果、圆角尺寸、播放按钮分离、呼出菜单样式/背景、主菜单/QAM 面板透明度与主菜单/QAM 背景暗化/模糊开关。 | 1.3.38 |
+| [tvdeck Home Bundle](tvdeck%20Home%20Bundle/) | 合并 tvdeck Focus Effect、全局圆角（含尺寸与可选 Card Lift）、Recent Games At Bottom、Titles Above Cards、Hide Friends Playing 与 Transparent Play Bar，并提供明亮背景、焦点效果、圆角尺寸、播放按钮分离、呼出菜单样式/背景、主菜单/QAM 面板透明度与主菜单/QAM 背景暗化/模糊开关。 | 1.3.39 |
 | [Clean Gameview C](Clean%20Gameview%20C/) | 清理游戏内界面：调整播放栏、游戏头图与 Logo，可切换播放栏样式、对齐方式，并可选显示 Steam Cloud 标识。 | 1.7.3 |
 
 > **Home Card Lift 已移除**：独立的 Home Card Lift 主题已并入 `tvdeck Home Bundle` 的 **Card Lift** 选项，其目录与独立发布包均已从本仓库移除；升级时请删除 `~/homebrew/themes/` 下旧的 `Home Card Lift` 文件夹。
 
-> **注意**：`tvdeck Home Bundle` 开启后会隐藏 Recent Games 下方的整个 Home tabs 内容区——原本那排「最近已在此设备上更新」等 shelf 会被整体移除，所以不会再从卡片下面透出或叠在一起。关掉主题即可恢复。
+> **注意**：`tvdeck Home Bundle` 以纯 CSS 隐藏最近游戏下方的主页 TabbedContent 区域，只做视觉屏蔽；不拦截「下」键或修改 Steam 的手柄焦点导航。关掉主题即可恢复。
 
 ## 安装
 

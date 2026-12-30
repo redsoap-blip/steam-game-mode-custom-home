@@ -35,7 +35,7 @@ Copy the `tvdeck Home Bundle` folder into `~/homebrew/themes/` and enable it in 
 
 ## Note
 
-Enabling this theme hides the home tabbed content area below the docked Recent Games row — the "Recently Updated" shelves and anything else that normally sits under Recent Games are removed entirely, so they cannot show through or overlap the cards. Turn the theme off to get them back.
+Enabling this theme visually hides the home tabbed content area below the docked Recent Games row. It does not intercept the Down button or alter Steam gamepad focus navigation. Turn the theme off to get the content back.
 
 ## Known limitation
 
