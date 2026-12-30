@@ -57,8 +57,13 @@
   transform: translateY(calc(100% - 100vh - var(--recent-bottom-art-pad) + var(--tv-label-gap) + 8px));
 }
 
-/* 6) Visual-only hiding, matching Switch Like Home: remove the lower home
-      area from view without changing descendants' focus/navigation behavior. */
+/* 6) Hide the lower home area. */
 .gamepadhome_TabbedContent {
   display: none;
+}
+
+/* CSS Loader's Nav Patch checks the candidate's own display value. */
+.gamepadhome_TabbedContent [tabindex],
+.gamepadhome_TabbedContent .Focusable {
+  display: none !important;
 }

@@ -35,7 +35,7 @@ Copy the `tvdeck Home Bundle` folder into `~/homebrew/themes/` and enable it in 
 
 ## Note
 
-Enabling this theme visually hides the home tabbed content area below the docked Recent Games row. It does not intercept the Down button or alter Steam gamepad focus navigation. Turn the theme off to get the content back.
+The theme hides the home tabbed content below the docked Recent Games row and removes its items from gamepad focus. To keep the card row as the bottom-most home layer and prevent Down from entering the hidden section, enable **Enable Nav Patch** in CSS Loader settings.
 
 ## Known limitation
 

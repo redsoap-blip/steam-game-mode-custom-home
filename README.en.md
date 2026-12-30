@@ -8,12 +8,12 @@ A small collection of standalone CSS Loader themes for Steam Game Mode / Big Pic
 
 | Theme | What it does | Version |
 | --- | --- | --- |
-| [tvdeck Home Bundle](tvdeck%20Home%20Bundle/) | Combines tvdeck Focus Effect, Global Rounded Corners (with corner size and optional Card Lift), Recent Games At Bottom, Titles Above Cards, Hide Friends Playing and Transparent Play Bar, with bright background, focus effect, corner size, separate play button, context menu style/background, Main/QAM panel transparency and Main/QAM dim/blur toggles. | 1.3.39 |
+| [tvdeck Home Bundle](tvdeck%20Home%20Bundle/) | Combines tvdeck Focus Effect, Global Rounded Corners (with corner size and optional Card Lift), Recent Games At Bottom, Titles Above Cards, Hide Friends Playing and Transparent Play Bar, with bright background, focus effect, corner size, separate play button, context menu style/background, Main/QAM panel transparency and Main/QAM dim/blur toggles. | 1.3.40 |
 | [Clean Gameview C](Clean%20Gameview%20C/) | Cleans up the in-game view: restyles the play bar, header image and logo, with options for play bar style, alignment and a Steam Cloud indicator. | 1.7.3 |
 
 > **Home Card Lift has been removed**: the standalone Home Card Lift theme is now the **Card Lift** option inside `tvdeck Home Bundle`; its folder and separate release zip have been removed from this repository. When upgrading, delete the old `Home Card Lift` folder from `~/homebrew/themes/`.
 
-> **Note**: `tvdeck Home Bundle` uses CSS to visually hide the home tabbed content below Recent Games. It does not intercept the Down button or alter Steam gamepad focus navigation. Turn the theme off to get the sections back.
+> **Note**: To keep the `tvdeck Home Bundle` recent-games cards as the bottom-most home layer and prevent Down from entering the hidden section, enable **Enable Nav Patch** in CSS Loader settings.
 
 ## Install
 
