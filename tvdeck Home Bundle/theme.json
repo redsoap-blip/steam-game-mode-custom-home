@@ -1,7 +1,7 @@
 {
   "name": "tvdeck Home Bundle",
-  "description": "Combines tvdeck Focus Effect, Global Rounded Corners (with size and optional Card Lift), Recent Games At Bottom, Titles Above Cards, Hide Friends Playing and Transparent Play Bar into one standalone theme, with bright background, focus effect, corner size, separate play button, context menu style/background, Main/QAM panel transparency and Main/QAM dim/blur options.",
-  "version": "1.3.40",
+  "description": "Combines tvdeck Focus Effect, Global Rounded Corners (with size and optional Card Lift), Recent Games At Bottom, Titles Above Cards, Hide Friends Playing and Transparent Play Bar into one standalone theme, with bright background, home background zoom, vertical position and alignment, focus effect, corner size, separate play button, context menu style/background, Main/QAM panel transparency and Main/QAM dim/blur options.",
+  "version": "1.3.41",
   "author": "Honchane",
   "manifest_version": 9,
   "tabs": {
@@ -436,6 +436,137 @@
         "Yes": {},
         "No": {
           "css/options/main-qam-blur-off.css": [
+            "sp"
+          ]
+        }
+      }
+    },
+    "Home Background Zoom": {
+      "type": "slider",
+      "default": "​​​​​​",
+      "values": {
+        "​": {
+          "--tv-home-bg-scale": [
+            "0.5"
+          ]
+        },
+        "​​": {
+          "--tv-home-bg-scale": [
+            "0.6"
+          ]
+        },
+        "​​​": {
+          "--tv-home-bg-scale": [
+            "0.7"
+          ]
+        },
+        "​​​​": {
+          "--tv-home-bg-scale": [
+            "0.8"
+          ]
+        },
+        "​​​​​": {
+          "--tv-home-bg-scale": [
+            "0.9"
+          ]
+        },
+        "​​​​​​": {},
+        "​​​​​​​": {
+          "--tv-home-bg-scale": [
+            "1.1"
+          ]
+        },
+        "​​​​​​​​": {
+          "--tv-home-bg-scale": [
+            "1.2"
+          ]
+        },
+        "​​​​​​​​​": {
+          "--tv-home-bg-scale": [
+            "1.3"
+          ]
+        },
+        "​​​​​​​​​​": {
+          "--tv-home-bg-scale": [
+            "1.4"
+          ]
+        },
+        "​​​​​​​​​​​": {
+          "--tv-home-bg-scale": [
+            "1.5"
+          ]
+        }
+      }
+    },
+    "Home Background Vertical Offset": {
+      "type": "slider",
+      "default": "​​​​​​",
+      "values": {
+        "​": {
+          "--tv-home-bg-y": [
+            "-25vh"
+          ]
+        },
+        "​​": {
+          "--tv-home-bg-y": [
+            "-20vh"
+          ]
+        },
+        "​​​": {
+          "--tv-home-bg-y": [
+            "-15vh"
+          ]
+        },
+        "​​​​": {
+          "--tv-home-bg-y": [
+            "-10vh"
+          ]
+        },
+        "​​​​​": {
+          "--tv-home-bg-y": [
+            "-5vh"
+          ]
+        },
+        "​​​​​​": {},
+        "​​​​​​​": {
+          "--tv-home-bg-y": [
+            "5vh"
+          ]
+        },
+        "​​​​​​​​": {
+          "--tv-home-bg-y": [
+            "10vh"
+          ]
+        },
+        "​​​​​​​​​": {
+          "--tv-home-bg-y": [
+            "15vh"
+          ]
+        },
+        "​​​​​​​​​​": {
+          "--tv-home-bg-y": [
+            "20vh"
+          ]
+        },
+        "​​​​​​​​​​​": {
+          "--tv-home-bg-y": [
+            "25vh"
+          ]
+        }
+      }
+    },
+    "Home Background Alignment": {
+      "type": "slider",
+      "default": "Native",
+      "values": {
+        "Native": {},
+        "Contain": {
+          "css/options/home-bg-contain.css": [
+            "sp"
+          ]
+        },
+        "Stretch": {
+          "css/options/home-bg-stretch.css": [
             "sp"
           ]
         }

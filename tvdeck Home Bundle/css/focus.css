@@ -900,6 +900,17 @@ body:has(.appproperties_AppProperties) .gamepaddialog_Field.gamepaddialog_Highli
   transform: scale(0.95);
 }
 
+/* --------------------------------------------------------------------------
+   首页背景大图缩放（Home Background Zoom 选项）
+   缩放包裹层而非 img：img 自身的 transform 负责切歌时的左右滑动动画；
+   这里用独立的 scale 属性，既不覆盖滑动动画，也不与包裹层的原生推近动画冲突。
+   -------------------------------------------------------------------------- */
+.gamepadhomerecentgames_RecentGamesBackgroundImages .gamepadhomerecentgames_RecentGamesBackground {
+  scale: var(--tv-home-bg-scale);
+  /* 上下位置：负值上移、正值下移，独立 translate 属性不覆盖 transform 动画 */
+  translate: 0 var(--tv-home-bg-y);
+}
+
 /* CSS Loader plugin UI: keep first/last slider notch labels inside the panel
    (Decky SliderField centers labels under the end notches, so long names clip). */
 .CSSLoader_ThemeListContainer [role="slider"] > div:last-child > div:first-child > div:last-child {

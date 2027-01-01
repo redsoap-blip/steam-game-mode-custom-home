@@ -1,12 +1,6 @@
 /* Docks the "Recent Games" row (cards plus game name/playtime labels) to the
    bottom of the home screen. */
 
-:root {
-  /* Original top padding of the section artwork, used by the offset below.
-     The gap between card and label zone is the shared --tv-label-gap (tokens.css). */
-  --recent-bottom-art-pad: clamp(54px, 24vh, 210px);
-}
-
 /* 1) The section itself only positions the card cluster. */
 .gamepadhome_RecentSection {
   position: fixed;
@@ -49,12 +43,16 @@
   padding-bottom: 4px;
 }
 
-/* 5) Keep the large artwork at the top while the cluster is docked at the
-      bottom: height = cluster height (100%) + original 24vh padding, shifted up
-      so it starts at y=0 of the viewport. */
+/* 5) The large artwork starts at the top of the viewport and reaches just
+      below the card row. Height = distance from viewport to card cluster + 76px
+      (72px grid padding-top + 24px overlap − 20px section padding-bottom);
+      since 100% is the cluster height, the artwork and its mask gradient adapt
+      to any UI scale and always fade out at the card row. */
 .gamepadhome_RecentSection .gamepadhomerecentgames_RecentGamesBackgroundContainer {
-  height: calc(100% + var(--recent-bottom-art-pad));
-  transform: translateY(calc(100% - 100vh - var(--recent-bottom-art-pad) + var(--tv-label-gap) + 8px));
+  top: calc(100% - 100vh + var(--tv-label-gap) + 8px);
+  bottom: auto;
+  height: calc(100vh - 100% + 76px);
+  transform: none;
 }
 
 /* 6) Hide the lower home area. */

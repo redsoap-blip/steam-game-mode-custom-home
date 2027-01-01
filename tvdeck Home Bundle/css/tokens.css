@@ -24,6 +24,12 @@
   --tv-label-gap: 12px;
   --tv-qam-inset: 8px;   /* QAM 面板上下/左右内缩 */
 
+  /* ---- 首页背景大图缩放（Home Background Zoom 选项） ---------------------- */
+  --tv-home-bg-scale: 1;
+
+  /* ---- 首页背景大图上下位置（Home Background Vertical Offset 选项） -------- */
+  --tv-home-bg-y: 0vh;
+
   --tv-glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.07);
   --tv-panel-shadow: 0 28px 70px -14px rgba(0, 0, 0, 0.62), 0 8px 22px rgba(0, 0, 0, 0.32);
   /* 主菜单是独立窄窗口，大面板阴影会被窗口边缘硬切，改用短阴影 */

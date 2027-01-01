@@ -14,6 +14,9 @@ It also adds a bright home background option matching tvdeck's Top Shelf styling
 ## Options
 
 - **Bright Background** (default `Yes`) — shows the large home background artwork at full brightness with tvdeck's gradient mask and without the colour glow under the tiles; turn it off for Steam's default dimmed artwork.
+- **Home Background Zoom** (slider, default `100%`) — 11 unlabeled steps from `50%` to `150%` in 10% steps (`100%` is the middle step). Scales the large home background artwork only (layout, mask and the image transition animation stay untouched); zooming in crops around the centre of the screen, zooming out exposes the background around the edges. Works independently of `Bright Background`.
+- **Home Background Vertical Offset** (slider, default `0%`) — 11 unlabeled steps from `-25%` to `+25%` in 5% steps (`0%` is the middle step). Moves the large home background artwork up (negative) or down (positive) relative to screen height; use together with `Home Background Zoom` to avoid exposing empty edges at 100%.
+- **Home Background Alignment** (slider, default `Native`) — `Native` → `Contain` → `Stretch`. Controls how the large home background artwork is fitted: `Native` leaves it untouched (Steam's native cover cropping), `Contain` shows the whole image (possible bars), `Stretch` fills without preserving aspect ratio.
 - **Focus Effect** (slider, default `Apple TV (Parallax)`) — `Off` → `Subtle` → `Apple TV (Parallax)`. Controls scaling and parallax only.
 - **Focus Sweep** (checkbox, default `Yes`) — toggles the cover focus sheen: `Yes` uses Steam's native diagonal sweep (no CSS override), `No` turns the sweep off without affecting scale, parallax or shadows.
 - **Rounded Corners** (default `Yes`) — enables the global rounded corners. Turn it off for Steam's default sharp corners.
